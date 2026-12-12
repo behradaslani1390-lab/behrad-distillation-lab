@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>آزمایشگاه تقطیر هوای مایع | Behrad Aslani</title>
+<style>
+:root{color-scheme:dark;--bg:#050b16;--panel:#0c1728;--line:#1d3857;--cyan:#62e7ff;--blue:#338bff;--muted:#9bb2c9;--white:#f4fbff;--gold:#ffc66d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#12345a 0,#071321 44%,#030711 100%);color:var(--white);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+header{text-align:center;padding:35px 16px 18px}.name{font-size:clamp(34px,6vw,66px);font-weight:900;letter-spacing:2px;color:#eafaff;text-shadow:0 0 8px #64dfff,0 0 24px #168cff,0 0 48px #0872dc;margin:0}.subtitle{font-size:13px;color:#a8c9e8;letter-spacing:2px;margin:10px 0}.welcome{color:var(--cyan);font-size:clamp(16px,2.4vw,23px);margin:14px 0 4px}
+.wrap{max-width:1180px;margin:auto;padding:12px 18px 40px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}.tag{border:1px solid #28547b;border-radius:30px;padding:8px 13px;color:#b9d8f1;background:#0a1a2b;font-size:12px}
+button{border:1px solid #2d7eae;background:#102d48;color:#eafaff;border-radius:10px;padding:10px 15px;font-weight:bold;cursor:pointer}button.primary{background:linear-gradient(110deg,#087bc2,#1553bd);border-color:#45cfff}button:hover{filter:brightness(1.2)}
+.grid{display:grid;grid-template-columns:1.55fr .85fr;gap:15px}.panel{background:linear-gradient(145deg,#0d1b2d,#081321);border:1px solid var(--line);border-radius:18px;padding:17px;box-shadow:0 14px 40px #0005}.scene{min-height:460px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 70%,#102d48 0,#081525 55%,#050b14 100%)}
+.scene:before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 96%,#1b4162 97%);background-size:100% 34px;opacity:.16;pointer-events:none}
+.sceneTitle{display:flex;justify-content:space-between;gap:10px;align-items:center;position:relative;z-index:2}.sceneTitle h2{font-size:18px;margin:0}.status{font-size:12px;color:var(--cyan)}
+.lab{height:330px;display:flex;align-items:center;justify-content:center;position:relative}
+.beaker{width:230px;height:250px;position:relative;border:4px solid #a9d8ed;border-top:0;border-radius:8px 8px 35px 35px;box-shadow:inset 0 0 20px #7edbff22,0 0 20px #3abfff22;overflow:hidden;background:linear-gradient(90deg,#a5eaff12,transparent 30%,#b5f2ff0d)}
+.beaker:before{content:"";position:absolute;top:0;left:-4px;right:-4px;height:5px;background:#b8eaff;border-radius:5px}
+.liquid{position:absolute;bottom:0;left:0;right:0;height:0%;background:linear-gradient(180deg,#c8f5ff8a,#55bfe966 75%,#2c8bc477);transition:height 1s ease;box-shadow:0 0 30px #4ccaff66}
+.bubble{position:absolute;bottom:8px;width:9px;height:9px;border:1px solid #d5faff;border-radius:50%;opacity:0;animation:bubble 2.4s infinite}
+.b1{left:25%;animation-delay:.2s}.b2{left:55%;animation-delay:1s}.b3{left:75%;animation-delay:1.5s}
+@keyframes bubble{0%{transform:translateY(0) scale(.5);opacity:0}25%{opacity:.8}100%{transform:translateY(-190px) scale(1.2);opacity:0}}
+.vapor{position:absolute;left:50%;top:35px;width:4px;height:0;background:linear-gradient(transparent,#d8faff,#fff);filter:drop-shadow(0 0 9px #bdf5ff);opacity:0;transition:height 1.2s,opacity .6s}
+.vapor.active{height:125px;opacity:.8}
+.match{position:absolute;left:calc(50% + 125px);top:130px;font-size:54px;filter:drop-shadow(0 0 8px #ffad52);transform:rotate(-18deg);transition:filter .6s}
+.flame{position:absolute;left:calc(50% + 158px);top:124px;font-size:25px;filter:drop-shadow(0 0 12px #ff9a37);transform-origin:bottom;animation:flicker .22s infinite alternate}
+@keyframes flicker{to{transform:scale(.82) rotate(7deg)}}
+.match.out{filter:grayscale(1);opacity:.7}.flame.off{opacity:0;animation:none}
+.n2stream{position:absolute;left:calc(50% + 92px);top:100px;width:130px;height:125px;opacity:0;pointer-events:none;transition:opacity .5s}
+.n2stream.show{opacity:1}
+.n2{position:absolute;color:#f4fdff;font-size:11px;font-weight:bold;text-shadow:0 0 8px #fff,0 0 14px #9cecff;animation:orbit 2.4s linear infinite;white-space:nowrap}
+.n2:nth-child(2){animation-delay:-.5s}.n2:nth-child(3){animation-delay:-1s}.n2:nth-child(4){animation-delay:-1.5s}.n2:nth-child(5){animation-delay:-2s}
+@keyframes orbit{0%{transform:rotate(0deg) translateX(46px) rotate(0deg);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:rotate(360deg) translateX(46px) rotate(-360deg);opacity:0}}
+.labels{position:absolute;bottom:12px;left:12px;right:12px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#a9c5dc;font-size:11px}
+.side h3{margin:0 0 12px;font-size:16px}.thermo{height:205px;border-radius:14px;background:#081321;border:1px solid #203c59;padding:14px;display:flex;gap:16px;align-items:center}
+.scale{height:160px;width:20px;border-radius:20px;background:linear-gradient(to top,#48baff,#bcefff 55%,#ffb85b);position:relative;margin:0 10px}.mercury{position:absolute;bottom:0;left:4px;width:12px;height:50%;border-radius:10px;background:#fff;box-shadow:0 0 12px #8ce7ff;transition:height 1s}
+.tempbig{font-size:32px;font-weight:800;color:var(--cyan)}.small{font-size:12px;color:var(--muted);line-height:1.8}
+.tempbox{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.tempitem{background:#0a1a2a;border:1px solid #1d3857;border-radius:12px;padding:12px}.tempitem strong{display:block;color:var(--gold);font-size:22px;margin-top:5px}
+.steps{display:grid;gap:9px}.step{border:1px solid #1b3856;border-radius:12px;padding:12px;background:#091727;opacity:.55;transition:.3s}.step.active{opacity:1;border-color:#39c8f5;background:#0b2940;box-shadow:0 0 20px #1a9bd522}.step b{color:#dff8ff}.step p{margin:6px 0 0;font-size:12px;line-height:1.8;color:#abc4d8}
+.explain{margin-top:14px;line-height:1.9;color:#c1d5e6;font-size:13px;min-height:65px}.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.bars{display:grid;gap:9px;margin-top:12px}.barrow{display:grid;grid-template-columns:42px 1fr 42px;align-items:center;gap:8px;font-size:12px;color:#c9dcec}.bar{height:9px;border-radius:20px;background:#172a3d;overflow:hidden}.bar span{display:block;height:100%;width:0;transition:width 1.3s;border-radius:20px;background:linear-gradient(90deg,#42baff,#d8f8ff)}
+.note{margin-top:14px;border-right:3px solid #f0b85e;padding:9px 12px;background:#211b12;color:#f1d8ae;font-size:11px;line-height:1.9}
+footer{text-align:center;color:#7895ad;font-size:11px;margin-top:24px}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.scene{min-height:420px}.match{left:calc(50% + 110px)}.flame{left:calc(50% + 143px)}.n2stream{left:calc(50% + 78px)}}
+</style></head>
+<body>
+<header><h1 class="name">Behrad Aslani</h1><div class="subtitle">MATHEMATICS &amp; PHYSICS STUDENT</div><div class="welcome" id="welcome">به آزمایشگاه تقطیر من خوش آمدید</div></header>
+<main class="wrap">
+<div class="top"><span class="tag">INTERACTIVE SCIENCE SIMULATION · LIQUID AIR</span><div><button id="lang">English</button> <button id="restart">از ابتدا</button></div></div>
+<div class="grid">
+<section class="panel scene">
+<div class="sceneTitle"><h2 id="stageTitle">مرحله ۱ — هوای معمولی</h2><span class="status" id="status">آماده‌سازی شبیه‌سازی</span></div>
+<div class="lab">
+<div class="beaker"><div class="liquid" id="liquid"><i class="bubble b1"></i><i class="bubble b2"></i><i class="bubble b3"></i></div></div>
+<div class="vapor" id="vapor"></div><div class="match" id="match">🪵</div><div class="flame" id="flame">🔥</div>
+<div class="n2stream" id="n2stream"><span class="n2">N₂</span><span class="n2">N₂</span><span class="n2">N₂</span><span class="n2">N₂</span><span class="n2">N₂</span></div>
+</div>
+<div class="labels"><span id="vesselLabel">ظرف حاوی هوای معمولی</span><span id="phaseLabel">گاز</span><span id="tempLabel">دمای نمونه: 25°C</span></div>
+</section>
+<aside class="panel side">
+<h3 id="thermoTitle">دماسنج شبیه‌سازی</h3><div class="thermo"><div class="scale"><div class="mercury" id="mercury"></div></div><div><div class="tempbig" id="temp">25°C</div><div class="small" id="tempDesc">دمای هوای داخل ظرف در آغاز</div></div></div>
+<div class="tempbox"><div class="tempitem"><span class="small" id="ambientLabel">دمای محیط</span><strong>25°C</strong></div><div class="tempitem"><span class="small" id="boilLabel">نقطه جوش N₂</span><strong>−195.8°C</strong></div></div>
+<h3 style="margin-top:18px" id="stepsTitle">مراحل آزمایش</h3><div class="steps" id="steps">
+<div class="step active"><b>۰۱ · هوای معمولی</b><p>مخلوطی از نیتروژن، اکسیژن و آرگون در ظرف قرار دارد.</p></div>
+<div class="step"><b>۰۲ · سردسازی</b><p>با کاهش شدید دما، هوا به حالت مایع درمی‌آید.</p></div>
+<div class="step"><b>۰۳ · گرم‌شدن تدریجی</b><p>ظرف در محیط ۲۵ درجه قرار می‌گیرد؛ نمونه به‌تدریج گرم و تبخیر می‌شود.</p></div>
+<div class="step"><b>۰۴ · جدایش نسبی</b><p>بخار نخست نیتروژن‌غنی‌تر است؛ با ادامه تبخیر، مایع باقی‌مانده اکسیژن‌غنی‌تر می‌شود.</p></div>
+</div>
+</aside>
+</div>
+<section class="panel" style="margin-top:15px"><h3 id="compositionTitle">ترکیب تقریبی هوای خشک</h3><div class="bars">
+<div class="barrow"><b>N₂</b><div class="bar"><span id="nbar"></span></div><span id="nv">78%</span></div>
+<div class="barrow"><b>O₂</b><div class="bar"><span id="obar"></span></div><span id="ov">21%</span></div>
+<div class="barrow"><b>Ar</b><div class="bar"><span id="abar"></span></div><span id="av">0.9%</span></div></div>
+<div class="explain" id="explain">در آغاز، ظرف شامل هوای معمولی است؛ هوا مخلوطی از چند گاز است، نه یک مادهٔ خالص.</div>
+<div class="controls"><button class="primary" id="play">▶ شروع خودکار</button><button id="next">مرحله بعدی ←</button><button id="pause">Ⅱ مکث</button></div>
+<div class="note" id="note">نکته علمی: دمای محیط ۲۵°C است، اما دمای مایع داخل ظرف در لحظه ورود به محیط همچنان بسیار پایین است و فوراً به ۲۵ درجه نمی‌رسد. این نمایش، شبیه‌سازی آموزشی است و دستور اجرای آزمایش واقعی نیست.</div>
+</section>
+<footer>Educational visualization · Not an experimental procedure · Behrad Aslani</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);let stage=0,timer=null,lang="fa";
+const fa=[
+["مرحله ۱ — هوای معمولی","ظرف حاوی هوای معمولی است. نیتروژن، اکسیژن و آرگون اجزای اصلی این مخلوط‌اند.","دمای نمونه: 25°C","گاز","هوای داخل ظرف در آغاز نزدیک دمای اتاق است."],
+["مرحله ۲ — سردسازی و مایع‌شدن","با سردشدن بسیار زیاد، اجزای اصلی هوا در این مدل آموزشی به شکل مایع در ظرف نمایش داده می‌شوند.","دمای نمونه: حدود −200°C","مایع","نمونه در دمای بسیار پایین قرار دارد."],
+["مرحله ۳ — گرم‌شدن در محیط ۲۵ درجه","ظرف در محیطی با دمای ۲۵°C قرار گرفته است. گرما به نمونه منتقل می‌شود و دمای مایع به‌تدریج بالا می‌رود؛ تبخیر آغاز می‌شود.","دمای نمونه: نزدیک −195.8°C","مایع + بخار","محیط ۲۵°C است؛ دمای مایع هنوز بسیار پایین‌تر است."],
+["مرحله ۴ — بخار نیتروژن‌غنی و سپس اکسیژن‌غنی","نیتروژن نقطه جوش پایین‌تری دارد و بخار اولیه نیتروژن‌غنی‌تر است. با ادامه تبخیر، مایع باقی‌مانده اکسیژن‌غنی‌تر می‌شود.","دمای نمونه: در حال افزایش","تبخیر و جدایش نسبی","ترکیب بخار و مایع در طول فرایند تغییر می‌کند."]
+];
+const en=[
+["Stage 1 — Ordinary air","The vessel contains ordinary air, a mixture mainly of nitrogen, oxygen and argon.","Sample temperature: 25°C","Gas","The air in the vessel begins near room temperature."],
+["Stage 2 — Cooling and liquefaction","In this simplified educational model, strong cooling turns the main components of air into a liquid mixture.","Sample temperature: about −200°C","Liquid","The sample is at an extremely low temperature."],
+["Stage 3 — Warming at 25°C ambient","The vessel is now in a 25°C room. Heat flows into the sample, so the liquid gradually warms and starts to boil.","Sample temperature: near −195.8°C","Liquid + vapor","Ambient air is 25°C; the liquid itself is still much colder."],
+["Stage 4 — Nitrogen-rich, then oxygen-rich","Nitrogen has the lower boiling point, so the early vapor is richer in nitrogen. As vaporization continues, the remaining liquid becomes richer in oxygen.","Sample temperature: rising","Vaporization and partial separation","Vapor and liquid compositions change throughout the process."]
+];
+function setStage(s){stage=Math.max(0,Math.min(3,s));let d=(lang==="fa"?fa:en)[stage];$("stageTitle").textContent=d[0];$("explain").textContent=d[1];$("tempLabel").textContent=d[2];$("phaseLabel").textContent=d[3];$("tempDesc").textContent=d[4];$("status").textContent=(lang==="fa"?"مرحله ":"STAGE ")+(stage+1)+" / 4";document.querySelectorAll(".step").forEach((e,i)=>e.classList.toggle("active",i===stage));$("liquid").style.height=stage===0?"0%":stage===1?"68%":stage===2?"62%":"25%";$("mercury").style.height=["88%","5%","8%","28%"][stage];$("temp").textContent=["25°C","−200°C","−195.8°C","در حال افزایش"][stage];$("vapor").classList.toggle("active",stage>=2);$("n2stream").classList.toggle("show",stage===3);$("match").classList.toggle("out",stage===3);$("flame").classList.toggle("off",stage===3);document.querySelectorAll(".bubble").forEach(e=>e.style.opacity=stage>=2?"1":"0");$("nbar").style.width=["78%","78%","78%","78%"][stage];$("obar").style.width=["21%","21%","21%","65%"][stage];$("abar").style.width=["1%","1%","1%","1%"][stage];$("nv").textContent=stage===3?"بخار غنی از N₂":"78%";$("ov").textContent=stage===3?"مایع غنی از O₂":"21%";$("av").textContent="0.9%";$("play").textContent=lang==="fa"?"▶ شروع خودکار":"▶ Auto play";$("next").textContent=lang==="fa"?"مرحله بعدی ←":"Next stage →";$("pause").textContent=lang==="fa"?"Ⅱ مکث":"Ⅱ Pause";$("restart").textContent=lang==="fa"?"از ابتدا":"Restart";$("welcome").textContent=lang==="fa"?"به آزمایشگاه تقطیر من خوش آمدید":"Welcome to My Distillation Laboratory";$("ambientLabel").textContent=lang==="fa"?"دمای محیط":"Ambient temperature";$("boilLabel").textContent=lang==="fa"?"نقطه جوش N₂":"N₂ boiling point";$("stepsTitle").textContent=lang==="fa"?"مراحل آزمایش":"Process stages";$("thermoTitle").textContent=lang==="fa"?"دماسنج شبیه‌سازی":"Simulation thermometer";$("compositionTitle").textContent=lang==="fa"?"ترکیب تقریبی هوای خشک":"Approximate dry-air composition";$("vesselLabel").textContent=lang==="fa"?"ظرف حاوی هوای معمولی":"Vessel containing air";$("note").textContent=lang==="fa"?"نکته علمی: دمای محیط ۲۵°C است، اما دمای مایع داخل ظرف در لحظه ورود به محیط همچنان بسیار پایین است و فوراً به ۲۵ درجه نمی‌رسد. این نمایش، شبیه‌سازی آموزشی است و دستور اجرای آزمایش واقعی نیست.":"Scientific note: Ambient temperature is 25°C, but the liquid remains cryogenic when brought into the room; it does not instantly reach 25°C. This is an educational visualization, not an instruction for a real experiment.";if(lang==="fa"){document.documentElement.lang="fa";document.documentElement.dir="rtl"}else{document.documentElement.lang="en";document.documentElement.dir="ltr"}}
+function stop(){if(timer){clearInterval(timer);timer=null}}
+$("next").onclick=()=>{stop();setStage(stage===3?0:stage+1)};$("restart").onclick=()=>{stop();setStage(0)};$("pause").onclick=stop;$("play").onclick=()=>{stop();if(stage===3)setStage(0);timer=setInterval(()=>{if(stage<3)setStage(stage+1);else stop()},4300)};$("lang").onclick=()=>{lang=lang==="fa"?"en":"fa";$("lang").textContent=lang==="fa"?"English":"فارسی";setStage(stage)};setStage(0);setTimeout(()=>$("play").click(),700);
+</script></body></html>
