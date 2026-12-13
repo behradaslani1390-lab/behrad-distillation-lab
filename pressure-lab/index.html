@@ -65,6 +65,28 @@ button{border:1px solid #bfd0dc;background:#fff;color:#29445e;border-radius:9px;
 @media(max-width:1200px){.main{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}.assistant-sidebar{grid-column:1/-1}.teacher-assistant-row{display:grid;grid-template-columns:minmax(180px,.7fr) minmax(180px,1fr);align-items:start}.calculator-panel{grid-column:2;grid-row:1 / span 2}.calculator-shortcut{grid-column:1}}
 @media(max-width:600px){.teacher-assistant-row{display:flex;flex-direction:column}.calculator-panel{width:100%}.einstein-hover-hint,.einstein-speech{right:50%;transform:translateX(50%)}.einstein-button:hover .einstein-hover-hint,.einstein-button.is-active .einstein-speech{transform:translateX(50%)}}
 @media(max-width:980px){.main{grid-template-columns:1fr}.board{min-height:530px}.visual{min-height:240px}}@media(max-width:540px){header{padding-top:20px}.frame{padding:7px;border-width:5px}.readouts{grid-template-columns:repeat(2,minmax(0,1fr))}.field{flex-basis:44%}.ph h2{font-size:14px}.tool{padding:7px;font-size:10px}.board{min-height:780px}.canvas-wrap{min-height:610px}#board{min-height:610px}}
+
+/* Presentation-first layout: simulation and board occupy the main stage. */
+.main{grid-template-columns:minmax(0,1.22fr) minmax(0,1fr)!important;gap:14px}
+.visual{min-height:390px;padding:12px 12px 5px}
+.visual svg{max-width:920px;max-height:540px;width:100%}
+.assistant-sidebar{display:contents!important}
+.assistant-sidebar>.ph{display:none!important}
+.teacher-assistant-row{position:fixed!important;left:12px!important;right:auto!important;bottom:14px!important;z-index:1200!important;width:94px!important;padding:0!important;margin:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:6px!important;background:transparent!important;border-radius:0!important}
+.einstein-wrap{width:88px!important}
+.einstein-button{width:88px!important;min-height:0!important;padding:5px 4px 6px!important;gap:1px!important;border-radius:15px!important;background:linear-gradient(145deg,#fffdf5f2,#f4ead1f2)!important;box-shadow:0 4px 14px #071a1440!important}
+.einstein-avatar{width:58px!important;height:66px!important}
+.einstein-caption{font-size:9px!important}
+.einstein-hover-hint,.einstein-speech{right:auto!important;left:100%!important;bottom:8px!important;transform:translateY(5px)!important;margin-left:8px!important;max-width:min(230px,65vw)!important}
+.einstein-hover-hint:after,.einstein-speech:after{top:auto!important;right:100%!important;left:auto!important;bottom:10px!important;border:8px solid transparent!important;border-right-color:#c69c53!important;border-top-color:transparent!important}
+.einstein-speech:after{border-right-color:#70a6ac!important}
+.einstein-button:hover .einstein-hover-hint,.einstein-button.is-active .einstein-speech{transform:translateY(0)!important}
+.calculator-shortcut{width:88px!important;padding:6px 4px!important;font-size:9px!important;gap:3px!important;border-radius:9px!important}
+.calculator-shortcut span{font-size:15px!important}
+.calculator-panel{position:fixed!important;left:12px!important;right:auto!important;bottom:112px!important;width:min(290px,calc(100vw - 24px))!important;max-height:min(72vh,620px)!important;overflow:auto!important;z-index:1201!important;box-shadow:0 8px 30px #071a1460!important}
+@media(max-width:980px){.main{grid-template-columns:1fr!important}.visual{min-height:300px}.visual svg{max-height:460px}}
+@media(max-width:540px){.visual{min-height:260px;padding:8px 6px 4px}.visual svg{max-height:380px}.teacher-assistant-row{left:7px!important;bottom:8px!important;width:78px!important}.einstein-wrap,.einstein-button,.calculator-shortcut{width:74px!important}.einstein-avatar{width:49px!important;height:56px!important}.einstein-caption{font-size:8px!important}.calculator-panel{left:7px!important;bottom:96px!important;width:min(270px,calc(100vw - 14px))!important}}
+
 </style></head>
 <body>
 <header><h1>آزمایشگاه فصل دوم فیزیک دهم</h1><div class="byline"><span>ارائه شده توسط <strong class="presenter-name">بهراد کاظم اصلانی</strong> <span> | دانش‌آموز رشتهٔ ریاضی</span></span><span class="teacher-name">مدرس: استاد متین طهرانی</span></div><div class="english">PHYSICS LABORATORY · GRADE 10 · CHAPTER 02 — FLUID PRESSURE</div></header>
