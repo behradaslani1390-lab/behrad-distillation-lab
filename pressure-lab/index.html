@@ -23,12 +23,48 @@ button{border:1px solid #bfd0dc;background:#fff;color:#29445e;border-radius:9px;
 .formula-strip{padding:0 11px 12px;display:flex;gap:6px;flex-wrap:wrap}.formula{font:12px Georgia,serif;direction:ltr}
 .help{margin:14px 2px 0;padding:11px 14px;border:1px dashed #9ab9c9;border-radius:10px;background:#f2f8fb;color:#50697c;font-size:11px;line-height:1.9}.footer{text-align:center;color:#71869a;font-size:10px;padding:13px 4px 3px}
 .notice{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:8px;background:#fff8e9;border:1px solid #f0dfb8;color:#755723;font-size:11px;line-height:1.8;margin:0 0 12px}
+
+.teacher-assistant-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:9px 12px;background:linear-gradient(90deg,#153f32,#1c503e);border-bottom:1px solid #6f8e78;position:relative;z-index:5}
+.einstein-wrap{position:relative}
+.einstein-button{position:relative;display:flex;align-items:center;gap:8px;border:1px solid #d5bd85;background:linear-gradient(145deg,#fff8e4,#ead8a9);border-radius:13px;padding:5px 11px 5px 6px;min-height:64px;color:#294253;box-shadow:0 3px 8px #071a1444;overflow:visible}
+.einstein-avatar{width:53px;height:60px;flex:0 0 auto;overflow:visible}
+.einstein-caption{font-size:11px;font-weight:800;white-space:nowrap}
+.einstein-eyes{transform:translate(1px,4px);transition:transform .35s ease}
+.einstein-button.is-active .einstein-eyes{transform:translate(0,-1px)}
+.einstein-hover-hint,.einstein-speech{position:absolute;right:50%;bottom:calc(100% + 13px);transform:translateX(50%) translateY(5px);width:max-content;max-width:min(280px,80vw);padding:9px 13px;border-radius:13px;background:#fff9e8;border:2px solid #c69c53;color:#55411e;font:700 12px Tahoma;box-shadow:0 5px 18px #091a1760;opacity:0;visibility:hidden;transition:.2s;z-index:30;white-space:normal}
+.einstein-hover-hint:after,.einstein-speech:after{content:"";position:absolute;top:100%;right:calc(50% - 8px);border:8px solid transparent;border-top-color:#c69c53}
+.einstein-button:hover .einstein-hover-hint{opacity:1;visibility:visible;transform:translateX(50%) translateY(0)}
+.einstein-speech{bottom:calc(100% + 18px);background:#fff;color:#28465c;border-color:#70a6ac;font-size:13px;line-height:1.7}
+.einstein-button.is-active .einstein-speech{opacity:1;visibility:visible;transform:translateX(50%) translateY(0)}
+.einstein-speech:after{border-top-color:#70a6ac}
+.einstein-key{position:absolute;top:-20px;left:8px;width:27px;height:27px;display:grid;place-items:center;border-radius:7px;background:#fff1b7;border:2px solid #d9a83b;color:#765014;font:900 19px Georgia,serif;opacity:0;transform:rotate(-25deg) scale(.5)}
+.einstein-button.is-active .einstein-key{opacity:1;animation:key-orbit 1s ease-in-out 2}
+@keyframes key-orbit{0%{transform:translate(0,8px) rotate(-35deg) scale(.5)}40%{transform:translate(10px,-20px) rotate(150deg) scale(1.15)}75%{transform:translate(-5px,-9px) rotate(300deg) scale(1)}100%{transform:translate(0,0) rotate(360deg) scale(1)}}
+.calculator-shortcut{display:flex;align-items:center;gap:8px;border:1px solid #91b9a2;background:#e6f4e9;color:#164b36;border-radius:10px;padding:10px 15px;font-weight:800;font-size:12px}
+.calculator-shortcut span{font-size:21px;color:#1b7657}
+.calculator-panel{width:min(360px,100%);margin-right:auto;background:#f8fbfc;border:2px solid #b98a53;border-radius:14px;padding:11px;box-shadow:0 8px 24px #051b1670;color:#1d3448}
+.calculator-panel[hidden]{display:none}
+.calculator-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:9px}
+.calculator-head strong{display:block;font-size:14px}.calculator-head small{display:block;color:#74899a;font-size:9px;letter-spacing:1px;margin-top:3px}
+.calculator-head button{font-size:22px;line-height:1;padding:2px 9px;border:0;background:#e7edf1}
+.calc-expression{width:100%;border:1px solid #bfd0dc;border-radius:8px;padding:10px;background:#fff;color:#163d5b;font:16px Consolas,monospace;text-align:left;direction:ltr}
+.calc-result{min-height:31px;padding:7px 4px 4px;text-align:left;direction:ltr;color:#17694e;font:700 15px Consolas,monospace;overflow-wrap:anywhere}
+.calc-mode-row{display:flex;align-items:center;gap:7px;margin:3px 0 9px;font-size:10px;color:#64798b}
+.calc-mode-row button{padding:5px 10px;background:#e6f4e9;border-color:#a9cbb4;color:#195b3d;font-size:11px;font-weight:800}
+.calc-note{margin-right:auto;color:#8a9ba8}
+.calc-keys{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.calc-keys button{min-width:0;padding:9px 3px;border-radius:7px;background:#edf3f6;border:1px solid #cfdae2;color:#23455d;font:700 12px Arial,sans-serif;direction:ltr}
+.calc-keys button:hover{background:#dcebf0}
+.calc-keys .calc-clear{background:#fff0e8;color:#a14829;border-color:#e8c1ad}
+.calc-keys .calc-equals{background:#17694e;color:white;border-color:#17694e}
+.calc-keys .calc-zero{grid-column:span 2}
+@media(max-width:600px){.teacher-assistant-row{gap:7px}.calculator-panel{width:100%;order:3}.einstein-hover-hint,.einstein-speech{right:0;transform:none}.einstein-button:hover .einstein-hover-hint,.einstein-button.is-active .einstein-speech{transform:none}}
 @media(max-width:980px){.main{grid-template-columns:1fr}.board{min-height:530px}.visual{min-height:240px}}@media(max-width:540px){header{padding-top:20px}.frame{padding:7px;border-width:5px}.readouts{grid-template-columns:repeat(2,minmax(0,1fr))}.field{flex-basis:44%}.ph h2{font-size:14px}.tool{padding:7px;font-size:10px}.board{min-height:780px}.canvas-wrap{min-height:610px}#board{min-height:610px}}
 </style></head>
 <body>
 <header><h1>آزمایشگاه فصل دوم فیزیک دهم</h1><div class="byline"><span>ارائه شده توسط <strong class="presenter-name">بهراد کاظم اصلانی</strong> <span> | دانش‌آموز رشتهٔ ریاضی</span></span><span class="teacher-name">مدرس: استاد متین طهرانی</span></div><div class="english">PHYSICS LABORATORY · GRADE 10 · CHAPTER 02 — FLUID PRESSURE</div></header>
 <div class="shell">
-<div class="notice"><b>نسخهٔ کارگاهی:</b> آزمایش‌ها و تخته در همین مرورگر قابل کنترل‌اند. برای همگام‌سازی زنده بین دستگاه استاد و دانش‌آموزان و تعیین دسترسی امن دو مدیر، در گام بعد باید سرویس آنلاین کلاس متصل شود؛ این نسخه هنوز ورود و همگام‌سازی چندکاربره ندارد.</div>
+<div class="notice"><b>حالت ارائهٔ استاد:</b> آزمایش‌ها و تخته فقط روی دستگاه ارائه‌دهنده کنترل می‌شوند. استاد می‌تواند صفحه را با Screen Share برای دانش‌آموزان نمایش دهد؛ دانش‌آموزان وارد پنل کنترل نمی‌شوند و امکان چت یا تغییر آزمایش ندارند.</div>
 <div class="frame"><div class="symbols">ρ　ΔP　F/A　π　g　h　ΣF　P=ρgh　V=Ah　Fᵦ</div>
 <nav class="nav" id="modules">
 <button class="active" data-module="hydro">فشار هیدروستاتیکی</button><button data-module="solid">فشار جامدها</button><button data-module="shapes">ظرف‌های با شکل متفاوت</button><button data-module="communicating">ظروف مرتبط</button><button data-module="barometer">بارومتر توریچلی</button><button data-module="manometer">مانومتر U شکل</button><button data-module="pascal">اصل پاسکال و بالابر</button><button data-module="buoyancy">شناوری و ارشمیدس</button><button data-module="capillary">کشش سطحی و مویینگی</button>
@@ -36,6 +72,48 @@ button{border:1px solid #bfd0dc;background:#fff;color:#29445e;border-radius:9px;
 <div class="main">
 <section class="panel"><div class="ph"><h2 id="moduleTitle">آزمایش فشار هیدروستاتیکی</h2><span class="tag">آزمایش تعاملی</span></div><div class="controls" id="controls"></div><div class="visual" id="visual"></div><div class="readouts" id="readouts"></div><p class="explain" id="explain"></p></section>
 <section class="panel board"><div class="ph"><h2>تختهٔ هوشمند و محاسبات استاد</h2><span class="tag">قلم · شکل · فرمول</span></div>
+<div class="teacher-assistant-row">
+ <div class="einstein-wrap">
+  <button id="einsteinButton" class="einstein-button" type="button" aria-label="باز کردن ماشین‌حساب علمی با دستیار انیشتین">
+   <svg class="einstein-avatar" viewBox="0 0 132 150" role="img" aria-label="شخصیت کارتونی دانشمند با روپوش سفید و ماشین‌حساب">
+    <path d="M22 143 Q24 111 42 103 L90 103 Q109 113 112 143Z" fill="#f3f7f5" stroke="#90a5a1" stroke-width="2"/>
+    <path d="M53 106 L66 126 L80 106" fill="none" stroke="#63828a" stroke-width="3"/>
+    <path d="M59 113 L67 124 L75 113 L72 141 L62 141Z" fill="#5b7895"/>
+    <path d="M42 105 L22 136 L42 142 L54 119 M90 105 L110 136 L91 142 L79 119" fill="#fff" stroke="#9bb0b0" stroke-width="2"/>
+    <path d="M48 53 Q43 34 56 24 Q68 16 84 26 Q98 37 91 61 L88 88 Q80 104 66 103 Q49 98 45 80Z" fill="#f1c99f" stroke="#956c52" stroke-width="2"/>
+    <path d="M47 48 Q37 42 40 28 L31 22 L44 18 L39 8 L55 16 L59 5 L68 15 L80 5 L83 17 L99 10 L94 24 L106 30 L94 39 L91 51 L84 37 L72 34 L62 40 L55 54Z" fill="#f1f0e9" stroke="#aab5b4" stroke-width="2"/>
+    <path d="M52 62 Q58 58 63 62 M72 62 Q78 58 84 62" fill="none" stroke="#664c42" stroke-width="2.4" stroke-linecap="round"/>
+    <g class="einstein-eyes"><circle cx="58" cy="68" r="2.7" fill="#263c45"/><circle cx="79" cy="68" r="2.7" fill="#263c45"/></g>
+    <path d="M67 68 L64 78 L69 80" fill="none" stroke="#a87960" stroke-width="2" stroke-linecap="round"/>
+    <path d="M48 84 Q58 76 67 83 Q77 76 88 84 Q85 96 68 94 Q52 96 48 84Z" fill="#eee9dc" stroke="#9c9b8f" stroke-width="1.5"/>
+    <path d="M57 87 Q67 82 78 87" fill="none" stroke="#81786b" stroke-width="2"/>
+    <path d="M89 116 Q100 108 105 119 L110 128 L101 133 L91 126" fill="#f1c99f" stroke="#956c52" stroke-width="2"/>
+    <g transform="translate(88 102) rotate(-8 15 13)"><rect x="1" y="1" width="27" height="31" rx="4" fill="#29475b" stroke="#d7e6e8" stroke-width="1.5"/><rect x="5" y="5" width="19" height="7" rx="1.5" fill="#b9e8d5"/><g fill="#eaf2ef"><circle cx="8" cy="18" r="2"/><circle cx="15" cy="18" r="2"/><circle cx="22" cy="18" r="2"/><circle cx="8" cy="25" r="2"/><circle cx="15" cy="25" r="2"/><circle cx="22" cy="25" r="2"/></g></g>
+    <path d="M30 136 Q42 129 51 139 M82 139 Q92 130 103 137" fill="none" stroke="#8ba4a3" stroke-width="2"/>
+   </svg>
+   <span class="einstein-caption">دستیار انیشتین</span>
+   <span class="einstein-hover-hint">از دست این بهراد دستم خسته شد!</span>
+   <span id="einsteinSpeech" class="einstein-speech">از دست این بهراد دستم خسته شد!</span>
+   <span class="einstein-key" aria-hidden="true">√</span>
+  </button>
+ </div>
+ <button id="calculatorShortcut" class="calculator-shortcut" type="button"><span>∑</span> ماشین‌حساب علمی</button>
+ <section id="calculatorPanel" class="calculator-panel" aria-label="ماشین حساب علمی" hidden>
+  <div class="calculator-head"><div><strong>ماشین‌حساب علمی</strong><small>Scientific Calculator</small></div><button id="calculatorClose" type="button" aria-label="بستن ماشین حساب">×</button></div>
+  <input id="calcExpression" class="calc-expression" type="text" inputmode="decimal" dir="ltr" autocomplete="off" spellcheck="false" placeholder="مثلاً 13600 × 10 × 0.76">
+  <div id="calcResult" class="calc-result" aria-live="polite">آمادهٔ محاسبه</div>
+  <div class="calc-mode-row"><span>حالت زاویه:</span><button id="angleMode" type="button">DEG</button><span class="calc-note">sin · cos · tan</span></div>
+  <div class="calc-keys">
+   <button data-k="sin">sin</button><button data-k="cos">cos</button><button data-k="tan">tan</button><button data-k="sqrt">√</button><button data-k="square">x²</button>
+   <button data-k="ln">ln</button><button data-k="log">log</button><button data-k="pi">π</button><button data-k="e">e</button><button data-k="factorial">x!</button>
+   <button data-k="(">(</button><button data-k=")">)</button><button data-k="^">xʸ</button><button data-k="DEL">⌫</button><button data-k="C" class="calc-clear">C</button>
+   <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><button data-k="/">÷</button><button data-k="abs">|x|</button>
+   <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button data-k="*">×</button><button data-k="Ans">Ans</button>
+   <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button data-k="-">−</button><button data-k="=" class="calc-equals">=</button>
+   <button data-k="0" class="calc-zero">0</button><button data-k=".">.</button><button data-k="+">+</button>
+  </div>
+ </section>
+</div>
 <div class="tools" id="tools">
 <button class="tool active" data-tool="pen"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.25V21h3.75L19.81 7.94l-3.75-3.75L3 17.25Z"/><path d="m14.06 6.19 3.75 3.75"/></svg> قلم</button><button class="tool" data-tool="eraser">پاک‌کن</button><button class="tool" data-tool="line">خط</button><button class="tool" data-tool="arrow">پیکان</button><button class="tool" data-tool="rect">مستطیل</button><button class="tool" data-tool="square">مربع</button><button class="tool" data-tool="triangle">مثلث</button><button class="tool" data-tool="cube">مکعب</button><button class="tool" data-tool="ruler">خط‌کش</button><button class="tool" data-tool="text">نوشتن متن</button>
 </div>
@@ -158,5 +236,90 @@ document.querySelectorAll("[data-tool]").forEach(function(b){b.addEventListener(
 $("undo").onclick=function(){objects.pop();redraw();};$("clear").onclick=function(){if(confirm("تمام نوشته‌ها و شکل‌های تخته پاک شوند؟")){objects=[];redraw();}};
 $("save").onclick=function(){var a=document.createElement("a");a.download="physics-lab-board.png";a.href=canvas.toDataURL("image/png");a.click();};
 document.querySelectorAll("[data-formula]").forEach(function(b){b.addEventListener("click",function(){var pos=.17+(objects.length%6)*.1;objects.push({tool:"text",start:{x:.5,y:pos},text:b.dataset.formula,color:"#f5f2d8",width:3});redraw();});});
+
+// Scientific calculator: a small expression parser (no eval) for safe classroom calculations.
+(function(){
+ const expr=$("calcExpression"),result=$("calcResult"),panel=$("calculatorPanel"),einstein=$("einsteinButton");
+ let angle="DEG",lastAnswer=0;
+ function openCalc(){panel.hidden=false;}
+ function closeCalc(){panel.hidden=true;}
+ $("calculatorShortcut").addEventListener("click",openCalc);
+ $("calculatorClose").addEventListener("click",closeCalc);
+ einstein.addEventListener("click",function(){const active=einstein.classList.toggle("is-active");openCalc();if(active){setTimeout(function(){einstein.classList.remove("is-active");},2600);}});
+ $("angleMode").addEventListener("click",function(){angle=angle==="DEG"?"RAD":"DEG";this.textContent=angle;});
+ function tokenize(input){
+  input=input.replace(/×/g,"*").replace(/÷/g,"/").replace(/−/g,"-").replace(/π/gi,"pi");
+  const out=[];let i=0;
+  while(i<input.length){
+   const ch=input[i];
+   if(/\s/.test(ch)){i++;continue;}
+   const rest=input.slice(i);
+   const num=rest.match(/^(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?/);
+   if(num){out.push({type:"num",value:Number(num[0])});i+=num[0].length;continue;}
+   const id=rest.match(/^[a-zA-Z]+/);
+   if(id){out.push({type:"id",value:id[0].toLowerCase()});i+=id[0].length;continue;}
+   if("+-*/^()%!".includes(ch)){out.push({type:ch,value:ch});i++;continue;}
+   throw new Error("نماد ناشناخته: "+ch);
+  }
+  return out;
+ }
+ function parse(input){
+  const ts=tokenize(input);let pos=0;
+  function peek(){return ts[pos]||null;}
+  function take(t){if(peek()&&peek().type===t){pos++;return true;}return false;}
+  function need(t){if(!take(t))throw new Error("جای پرانتز یا عملگر درست نیست");}
+  function expr(){let v=term();while(peek()&&(peek().type==="+"||peek().type==="-")){let op=ts[pos++].type,b=term();v=op==="+"?v+b:v-b;}return v;}
+  function term(){let v=unary();while(peek()&&(peek().type==="*"||peek().type==="/")){let op=ts[pos++].type,b=unary();if(op==="/"&&b===0)throw new Error("تقسیم بر صفر مجاز نیست");v=op==="*"?v*b:v/b;}return v;}
+  function unary(){if(take("+"))return unary();if(take("-"))return -unary();return power();}
+  function power(){let v=postfix();if(take("^"))v=Math.pow(v,unary());return v;}
+  function postfix(){let v=primary();while(peek()&&(peek().type==="!"||peek().type==="%")){let op=ts[pos++].type;if(op==="!"){if(v<0||v>170||Math.floor(v)!==v)throw new Error("فاکتوریل فقط برای عدد صحیح ۰ تا ۱۷۰ تعریف شده است");let n=1;for(let k=2;k<=v;k++)n*=k;v=n;}else v=v/100;}return v;}
+  function primary(){
+   const t=peek();if(!t)throw new Error("عبارت کامل نیست");
+   if(t.type==="num"){pos++;return t.value;}
+   if(take("(")){let v=expr();need(")");return v;}
+   if(t.type==="id"){
+    pos++;let name=t.value;
+    if(name==="pi")return Math.PI;if(name==="e")return Math.E;
+    const valid=["sin","cos","tan","asin","acos","atan","sqrt","ln","log","abs"];
+    if(!valid.includes(name))throw new Error("تابع ناشناخته: "+name);
+    let arg;if(take("(")){arg=expr();need(")");}else{arg=unary();}
+    if(name==="sqrt"){if(arg<0)throw new Error("ریشهٔ عدد منفی حقیقی نیست");return Math.sqrt(arg);}
+    if(name==="ln"||name==="log"){if(arg<=0)throw new Error("لگاریتم فقط برای عدد مثبت تعریف شده است");return name==="ln"?Math.log(arg):Math.log10(arg);}
+    if(name==="abs")return Math.abs(arg);
+    const toRad=x=>angle==="DEG"?x*Math.PI/180:x;
+    const fromRad=x=>angle==="DEG"?x*180/Math.PI:x;
+    if(name==="sin")return Math.sin(toRad(arg));
+    if(name==="cos")return Math.cos(toRad(arg));
+    if(name==="tan"){const v=Math.tan(toRad(arg));if(!Number.isFinite(v))throw new Error("تانژانت در این زاویه تعریف نشده");return v;}
+    if(name==="asin")return fromRad(Math.asin(arg));
+    if(name==="acos")return fromRad(Math.acos(arg));
+    if(name==="atan")return fromRad(Math.atan(arg));
+   }
+   throw new Error("عبارت قابل محاسبه نیست");
+  }
+  if(!ts.length)throw new Error("ابتدا عبارت را وارد کن");
+  const value=expr();if(pos!==ts.length)throw new Error("بخشی از عبارت قابل خواندن نیست");
+  if(!Number.isFinite(value))throw new Error("نتیجهٔ محاسبه خارج از محدوده است");
+  return value;
+ }
+ function calculate(){
+  try{const v=parse(expr.value);lastAnswer=v;result.textContent="= "+Number(v.toPrecision(12)).toString();result.style.color="#17694e";}
+  catch(e){result.textContent=e.message;result.style.color="#a14829";}
+ }
+ function insert(v){const start=expr.selectionStart??expr.value.length,end=expr.selectionEnd??expr.value.length;expr.value=expr.value.slice(0,start)+v+expr.value.slice(end);expr.focus();const p=start+v.length;expr.setSelectionRange(p,p);}
+ document.querySelectorAll(".calc-keys [data-k]").forEach(function(b){b.addEventListener("click",function(){
+  const k=b.dataset.k;
+  if(k==="="){calculate();return;}
+  if(k==="C"){expr.value="";result.textContent="آمادهٔ محاسبه";result.style.color="#17694e";expr.focus();return;}
+  if(k==="DEL"){const p=expr.selectionStart??expr.value.length;const q=expr.selectionEnd??p;if(p===q&&p>0){expr.value=expr.value.slice(0,p-1)+expr.value.slice(q);expr.setSelectionRange(p-1,p-1);}else{expr.value=expr.value.slice(0,p)+expr.value.slice(q);expr.setSelectionRange(p,p);}expr.focus();return;}
+  const values={sin:"sin(",cos:"cos(",tan:"tan(",sqrt:"sqrt(",square:"^2",ln:"ln(",log:"log(",pi:"pi",e:"e",factorial:"!",abs:"abs(",Ans:String(lastAnswer)};
+  insert(Object.prototype.hasOwnProperty.call(values,k)?values[k]:k);
+ });});
+ expr.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();calculate();}if(e.key==="Escape")closeCalc();});
+ $("calculatorShortcut").setAttribute("aria-expanded","false");
+ const oldOpen=openCalc; $("calculatorShortcut").addEventListener("click",function(){$("calculatorShortcut").setAttribute("aria-expanded","true");});
+ $("calculatorClose").addEventListener("click",function(){$("calculatorShortcut").setAttribute("aria-expanded","false");});
+})();
+
 var timer;window.addEventListener("resize",function(){clearTimeout(timer);timer=setTimeout(setup,120);});setup();
 </script></body></html>
