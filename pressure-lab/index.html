@@ -16,9 +16,9 @@ button{border:1px solid #bfd0dc;background:#fff;color:#29445e;border-radius:9px;
 .visual{padding:10px 10px 3px;min-height:300px;display:grid;place-items:center}.visual svg{display:block;width:100%;max-width:760px;height:auto;max-height:430px;background:linear-gradient(#fbfdff,#f4f9fc);border:1px solid #e1eaf0;border-radius:10px}
 .readouts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:10px 13px}.readout{background:#f4f8fb;border:1px solid #e0e9ef;border-radius:9px;padding:9px;min-width:0}.readout span{display:block;color:#63788c;font-size:10px;margin-bottom:5px}.readout strong{font-size:clamp(12px,1.3vw,17px);color:#145c87;overflow-wrap:anywhere}
 .explain{margin:0 13px 13px;border-right:3px solid #4ea8bd;background:#f1f8fa;color:#405970;padding:9px 11px;font-size:11px;line-height:1.9;border-radius:0 7px 7px 0}
-.board{display:flex;flex-direction:column;min-height:1120px;background:#123d32;border:8px solid #765532;box-shadow:0 7px 22px #12281f55,inset 0 0 0 2px #c39b61;border-radius:14px;overflow:hidden}.board .ph{background:linear-gradient(110deg,#123d32,#1d5140);color:#f4f0d7;border-bottom:1px solid #73917a}.board .ph h2{color:#f7f1d7;text-shadow:0 0 7px #d7edc3}.board .ph:after{content:'ρgh   ΔP   ΣF   F/A   V=Ah';color:#d7e5c7aa;font:italic 13px Georgia,serif;letter-spacing:2px;margin-right:auto;padding-inline:10px}.tools{display:flex;gap:6px;flex-wrap:wrap;padding:10px;border-bottom:1px solid #e3ebf0}.tool{padding:7px 9px;font-size:11px}.tool-icon{width:15px;height:15px;vertical-align:-3px;margin-left:4px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.tool.active{background:#174f79;color:#fff;border-color:#174f79}
+.board{display:flex;flex-direction:column;min-height:900px;background:#123d32;border:8px solid #765532;box-shadow:0 7px 22px #12281f55,inset 0 0 0 2px #c39b61;border-radius:14px;overflow:hidden}.board .ph{background:linear-gradient(110deg,#123d32,#1d5140);color:#f4f0d7;border-bottom:1px solid #73917a}.board .ph h2{color:#f7f1d7;text-shadow:0 0 7px #d7edc3}.board .ph:after{content:'ρgh   ΔP   ΣF   F/A   V=Ah';color:#d7e5c7aa;font:italic 13px Georgia,serif;letter-spacing:2px;margin-right:auto;padding-inline:10px}.tools{display:flex;gap:6px;flex-wrap:wrap;padding:10px;border-bottom:1px solid #e3ebf0}.tool{padding:7px 9px;font-size:11px}.tool-icon{width:15px;height:15px;vertical-align:-3px;margin-left:4px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.tool.active{background:#174f79;color:#fff;border-color:#174f79}
 .options{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:8px 11px;border-bottom:1px solid #e3ebf0}.options label{font-size:11px;color:#64798c}.options input[type=color]{width:30px;height:26px;border:0;background:none;padding:0}.options input[type=range]{width:90px;accent-color:#1769aa}
-.canvas-wrap{margin:12px;flex:1;min-height:900px;border:9px solid #76552f;border-radius:9px;overflow:hidden;position:relative;background-color:#174b3b;background-image:linear-gradient(#d5e8d60c 1px,transparent 1px),linear-gradient(90deg,#d5e8d60c 1px,transparent 1px),radial-gradient(ellipse at 18% 22%,#ffffff08,transparent 40%),radial-gradient(ellipse at 80% 75%,#00000012,transparent 45%);background-size:28px 28px,28px 28px,100% 100%,100% 100%;box-shadow:inset 0 0 25px #061e1766,0 2px 6px #0003;touch-action:none}.canvas-wrap:after{content:'P = ρgh     ΔP = ρgΔh     F₁/A₁ = F₂/A₂';position:absolute;top:8px;left:14px;color:#edf4d12e;font:italic 13px Georgia,serif;letter-spacing:1px;pointer-events:none}#board{position:absolute;inset:0;width:100%;height:100%;min-height:900px;display:block;touch-action:none;cursor:crosshair}
+.canvas-wrap{margin:12px;flex:1;min-height:680px;border:9px solid #76552f;border-radius:9px;overflow:hidden;position:relative;background-color:#174b3b;background-image:linear-gradient(#d5e8d60c 1px,transparent 1px),linear-gradient(90deg,#d5e8d60c 1px,transparent 1px),radial-gradient(ellipse at 18% 22%,#ffffff08,transparent 40%),radial-gradient(ellipse at 80% 75%,#00000012,transparent 45%);background-size:28px 28px,28px 28px,100% 100%,100% 100%;box-shadow:inset 0 0 25px #061e1766,0 2px 6px #0003;touch-action:none}.canvas-wrap:after{content:'P = ρgh     ΔP = ρgΔh     F₁/A₁ = F₂/A₂';position:absolute;top:8px;left:14px;color:#edf4d12e;font:italic 13px Georgia,serif;letter-spacing:1px;pointer-events:none}#board{width:100%;height:100%;min-height:680px;display:block;touch-action:none;cursor:crosshair}
 .board-bottom{padding:0 11px 11px;display:flex;gap:7px;flex-wrap:wrap}.board-bottom input{flex:1 1 170px;border:1px solid #cbd9e2;border-radius:8px;padding:9px;font:12px Tahoma;min-width:0}.board-bottom button,.formula{font-size:11px}
 .formula-strip{padding:0 11px 12px;display:flex;gap:6px;flex-wrap:wrap}.formula{font:12px Georgia,serif;direction:ltr}
 .help{margin:14px 2px 0;padding:11px 14px;border:1px dashed #9ab9c9;border-radius:10px;background:#f2f8fb;color:#50697c;font-size:11px;line-height:1.9}.footer{text-align:center;color:#71869a;font-size:10px;padding:13px 4px 3px}
@@ -87,27 +87,6 @@ button{border:1px solid #bfd0dc;background:#fff;color:#29445e;border-radius:9px;
 @media(max-width:980px){.main{grid-template-columns:1fr!important}.visual{min-height:300px}.visual svg{max-height:460px}}
 @media(max-width:540px){.visual{min-height:260px;padding:8px 6px 4px}.visual svg{max-height:380px}.teacher-assistant-row{left:7px!important;bottom:8px!important;width:78px!important}.einstein-wrap,.einstein-button,.calculator-shortcut{width:74px!important}.einstein-avatar{width:49px!important;height:56px!important}.einstein-caption{font-size:8px!important}.calculator-panel{left:7px!important;bottom:96px!important;width:min(270px,calc(100vw - 14px))!important}}
 
-
-/* Full-size PDF handout mode with a transparent annotation layer. */
-.pdf-controls{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:10px 12px;background:#f4f8f5;border-bottom:1px solid #d5e2d9}
-.pdf-open{display:inline-flex;align-items:center;gap:7px;padding:9px 13px;border:1px solid #9dbda7;border-radius:9px;background:#e6f4e9;color:#174b36;font-size:12px;font-weight:800;cursor:pointer}
-.pdf-open input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
-.pdf-controls button{font-size:11px;padding:8px 11px}
-#pdfPageInfo{font-size:11px;font-weight:800;color:#235c43;min-width:125px;text-align:center}
-.pdf-hint{font-size:10px;color:#667c70}
-.canvas-wrap{min-height:900px;background-color:#174b3b}
-#pdfCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
-#board{z-index:2;background:transparent}
-.canvas-wrap:after{z-index:0}
-#pdfEmptyHint{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:10px;color:#e5f1df;font-size:15px;line-height:2;pointer-events:none;z-index:1}
-#pdfEmptyHint[hidden]{display:none}
-.canvas-wrap.pdf-mode{background:#fff;background-image:none;touch-action:none}
-.canvas-wrap.pdf-mode:after{display:none}
-.board{min-height:1120px}
-.canvas-wrap{min-height:900px}
-#board{min-height:900px}
-@media(max-width:980px){.board{min-height:980px}.canvas-wrap{min-height:800px}#board{min-height:800px}}
-@media(max-width:540px){.board{min-height:980px}.canvas-wrap{min-height:760px}#board{min-height:760px}.pdf-controls{gap:5px}.pdf-hint{flex-basis:100%;text-align:center}}
 </style></head>
 <body>
 <header><h1>آزمایشگاه فصل دوم فیزیک دهم</h1><div class="byline"><span>ارائه شده توسط <strong class="presenter-name">بهراد کاظم اصلانی</strong> <span> | دانش‌آموز رشتهٔ ریاضی</span></span><span class="teacher-name">مدرس: استاد متین طهرانی</span></div><div class="english">PHYSICS LABORATORY · GRADE 10 · CHAPTER 02 — FLUID PRESSURE</div></header>
@@ -123,8 +102,8 @@ button{border:1px solid #bfd0dc;background:#fff;color:#29445e;border-radius:9px;
 <div class="tools" id="tools">
 <button class="tool active" data-tool="pen"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.25V21h3.75L19.81 7.94l-3.75-3.75L3 17.25Z"/><path d="m14.06 6.19 3.75 3.75"/></svg> قلم</button><button class="tool" data-tool="eraser">پاک‌کن</button><button class="tool" data-tool="line">خط</button><button class="tool" data-tool="arrow">پیکان</button><button class="tool" data-tool="rect">مستطیل</button><button class="tool" data-tool="square">مربع</button><button class="tool" data-tool="triangle">مثلث</button><button class="tool" data-tool="cube">مکعب</button><button class="tool" data-tool="ruler">خط‌کش</button><button class="tool" data-tool="text">نوشتن متن</button>
 </div>
-<div class="pdf-controls"><label class="pdf-open">📚 بازکردن جزوه PDF از کامپیوتر<input id="pdfFile" type="file" accept="application/pdf,.pdf"></label><button id="pdfPrev" type="button" disabled>صفحهٔ قبل</button><span id="pdfPageInfo">هنوز جزوه‌ای باز نشده</span><button id="pdfNext" type="button" disabled>صفحهٔ بعد</button><button id="pdfClose" type="button" hidden>بستن جزوه</button><span class="pdf-hint">جزوه فقط در مرورگر شما باز می‌شود؛ روی آن با قلم بنویسید.</span></div><div class="options"><label>رنگ قلم</label><input id="ink" type="color" value="#f5f2d8"><label>ضخامت</label><input id="width" type="range" min="1" max="12" value="3"><span id="toolInfo" style="font-size:10px;color:#72869a">قلم آزاد: با ماوس یا قلم لمسی بنویسید.</span></div>
-<div class="canvas-wrap" id="canvasWrap"><canvas id="pdfCanvas" aria-label="صفحهٔ جزوه"></canvas><canvas id="board" aria-label="لایهٔ نوشتن روی جزوه"></canvas><div id="pdfEmptyHint">برای نمایش جزوه، دکمهٔ «بازکردن جزوه PDF از کامپیوتر» را بزنید.<br>یا مثل قبل روی تخته بنویسید.</div></div>
+<div class="options"><label>رنگ قلم</label><input id="ink" type="color" value="#f5f2d8"><label>ضخامت</label><input id="width" type="range" min="1" max="12" value="3"><span id="toolInfo" style="font-size:10px;color:#72869a">قلم آزاد: با ماوس یا قلم لمسی بنویسید.</span></div>
+<div class="canvas-wrap"><canvas id="board"></canvas></div>
 <div class="board-bottom"><input id="boardText" type="text" placeholder="متن فارسی یا فرمول را بنویسید، سپس ابزار متن را روی تخته انتخاب کنید"><button id="undo">واگرد</button><button id="clear">پاک‌کردن تخته</button><button id="save">ذخیره تصویر تخته</button></div>
 <div class="formula-strip">
 <button class="formula" data-formula="P = F / A">P = F/A</button><button class="formula" data-formula="P = ρ g h">P = ρgh</button><button class="formula" data-formula="Ptotal = P0 + ρgh">Ptotal = P₀ + ρgh</button><button class="formula" data-formula="ΔP = ρ g Δh">ΔP = ρgΔh</button><button class="formula" data-formula="F1/A1 = F2/A2">F₁/A₁ = F₂/A₂</button><button class="formula" data-formula="FB = ρfluid g Vdisplaced">Fᵦ = ρgV</button>
@@ -176,7 +155,6 @@ button{border:1px solid #bfd0dc;background:#fff;color:#29445e;border-radius:9px;
 <div class="footer">طراحی آموزشی بر پایهٔ موضوعات و شکل‌های جزوهٔ ارسالی فصل دوم · نمایش مجازی است و جایگزین آزمایش عملی ایمن و تحت نظارت نیست.</div>
 </div></div>
 <script>
-function loadPdfJs(){if(window.pdfjsLib)return Promise.resolve(window.pdfjsLib);if(window.__pdfJsLoading)return window.__pdfJsLoading;window.__pdfJsLoading=new Promise(function(resolve,reject){var urls=["https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js","https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"];function attempt(i){if(i>=urls.length){reject(new Error("PDF.js could not be loaded"));return;}var s=document.createElement("script");s.src=urls[i];s.onload=function(){if(window.pdfjsLib){window.pdfjsLib.GlobalWorkerOptions.workerSrc=urls[i].replace("pdf.min.js","pdf.worker.min.js");resolve(window.pdfjsLib);}else{attempt(i+1);}};s.onerror=function(){attempt(i+1);};document.head.appendChild(s);}attempt(0);});return window.__pdfJsLoading;}
 var $=function(id){return document.getElementById(id);};
 var rhoMap={water:1000,oil:800,mercury:13600,glycerin:1260};
 var fluidNames={water:"آب",oil:"روغن",mercury:"جیوه (نمایش مجازی)",glycerin:"گلیسیرین"};
@@ -265,19 +243,10 @@ function choose(m){current=m;document.querySelectorAll("#modules button").forEac
 document.querySelectorAll("#modules button").forEach(function(b){b.addEventListener("click",function(){choose(b.dataset.module);});});choose("hydro");
 // تختهٔ رسم: مسیرها با مختصات نسبی ذخیره می‌شوند تا در تغییر اندازه پاک نشوند.
 var canvas=$("board"),ctx=canvas.getContext("2d"),objects=[],tool="pen",draft=null;
-var pdfDoc=null,pdfPage=1,pdfRenderTask=null,pdfBytes=null;
-var pdfCanvas=$("pdfCanvas"),pdfCtx=pdfCanvas.getContext("2d"),canvasWrap=$("canvasWrap");
 function dims(){var r=canvas.getBoundingClientRect();return {w:r.width,h:r.height};}
-function updatePdfControls(){$("pdfPrev").disabled=!pdfDoc||pdfPage<=1;$("pdfNext").disabled=!pdfDoc||pdfPage>=pdfDoc.numPages;$("pdfClose").hidden=!pdfDoc;$("pdfPageInfo").textContent=pdfDoc?("صفحهٔ "+pdfPage+" از "+pdfDoc.numPages):"هنوز جزوه‌ای باز نشده";}
-async function renderPdfPage(){if(!pdfDoc)return;try{if(pdfRenderTask){try{pdfRenderTask.cancel();}catch(e){}}var page=await pdfDoc.getPage(pdfPage),base=page.getViewport({scale:1}),z=window.devicePixelRatio||1,r=canvasWrap.getBoundingClientRect(),scale=Math.min((r.width-26)/base.width,(r.height-26)/base.height),vp=page.getViewport({scale:Math.max(.1,scale)});pdfCanvas.width=Math.max(1,Math.floor(r.width*z));pdfCanvas.height=Math.max(1,Math.floor(r.height*z));pdfCanvas.style.width="100%";pdfCanvas.style.height="100%";pdfCtx.setTransform(1,0,0,1,0,0);pdfCtx.clearRect(0,0,pdfCanvas.width,pdfCanvas.height);var x=(r.width-vp.width)/2,y=(r.height-vp.height)/2;pdfRenderTask=page.render({canvasContext:pdfCtx,viewport:vp,transform:[z,0,0,z,x*z,y*z]});await pdfRenderTask.promise;pdfRenderTask=null;updatePdfControls();}catch(e){if(e&&e.name!=="RenderingCancelledException"){$("pdfPageInfo").textContent="خطا در نمایش این صفحه";console.error(e);}}}
-$("pdfFile").addEventListener("change",async function(e){var file=e.target.files&&e.target.files[0];if(!file)return;if(file.type!=="application/pdf"&&!file.name.toLowerCase().endsWith(".pdf")){alert("لطفاً یک فایل PDF انتخاب کنید.");return;}try{await loadPdfJs();var buf=await file.arrayBuffer();pdfBytes=new Uint8Array(buf);pdfDoc=await pdfjsLib.getDocument({data:pdfBytes}).promise;pdfPage=1;canvasWrap.classList.add("pdf-mode");$("pdfEmptyHint").hidden=true;objects=[];draft=null;setup();await renderPdfPage();}catch(err){alert("بازکردن فایل ممکن نشد. لطفاً PDF سالم دیگری انتخاب کنید.");console.error(err);pdfDoc=null;updatePdfControls();}});
-$("pdfPrev").addEventListener("click",async function(){if(pdfDoc&&pdfPage>1){pdfPage--;await renderPdfPage();}});
-$("pdfNext").addEventListener("click",async function(){if(pdfDoc&&pdfPage<pdfDoc.numPages){pdfPage++;await renderPdfPage();}});
-$("pdfClose").addEventListener("click",function(){pdfDoc=null;pdfBytes=null;pdfPage=1;canvasWrap.classList.remove("pdf-mode");pdfCtx.clearRect(0,0,pdfCanvas.width,pdfCanvas.height);$("pdfEmptyHint").hidden=false;objects=[];redraw();updatePdfControls();$("pdfFile").value="";});
-updatePdfControls();
 function setup(){var r=canvas.getBoundingClientRect(),d=window.devicePixelRatio||1;canvas.width=Math.max(1,Math.floor(r.width*d));canvas.height=Math.max(1,Math.floor(r.height*d));ctx.setTransform(d,0,0,d,0,0);redraw();}
 function point(e){var r=canvas.getBoundingClientRect();return {x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height};}
-function paint(o){var z=dims(),p=o.points||[],c=o.tool==="eraser"?(canvasWrap.classList.contains("pdf-mode")?"rgba(0,0,0,0)":"#174b3b"):o.color||"#f5f2d8";ctx.save();ctx.globalCompositeOperation=(o.tool==="eraser"&&canvasWrap.classList.contains("pdf-mode"))?"destination-out":"source-over";ctx.strokeStyle=c;ctx.fillStyle=c;ctx.lineWidth=(o.width||3)*(o.tool==="eraser"?4:1);ctx.lineCap="round";ctx.lineJoin="round";var X=function(v){return v.x*z.w;},Y=function(v){return v.y*z.h;};
+function paint(o){var z=dims(),p=o.points||[],c=o.tool==="eraser"?"#174b3b":o.color||"#f5f2d8";ctx.save();ctx.strokeStyle=c;ctx.fillStyle=c;ctx.lineWidth=(o.width||3)*(o.tool==="eraser"?4:1);ctx.lineCap="round";ctx.lineJoin="round";var X=function(v){return v.x*z.w;},Y=function(v){return v.y*z.h;};
 if(o.tool==="pen"||o.tool==="eraser"){if(p.length){ctx.beginPath();ctx.moveTo(X(p[0]),Y(p[0]));for(var i=1;i<p.length;i++)ctx.lineTo(X(p[i]),Y(p[i]));ctx.stroke();}}
 else if(o.tool==="text"){ctx.font="20px Tahoma";ctx.direction="rtl";ctx.textAlign="right";ctx.fillText(o.text||"",X(o.start),Y(o.start));}
 else if(o.start&&o.end){var a=o.start,b=o.end,dx=X(b)-X(a),dy=Y(b)-Y(a);ctx.beginPath();
@@ -293,7 +262,7 @@ function endDraw(){if(draft){objects.push(draft);draft=null;redraw();}}
 canvas.addEventListener("pointerup",endDraw);canvas.addEventListener("pointercancel",endDraw);canvas.addEventListener("lostpointercapture",endDraw);
 document.querySelectorAll("[data-tool]").forEach(function(b){b.addEventListener("click",function(){tool=b.dataset.tool;document.querySelectorAll("[data-tool]").forEach(function(x){x.classList.toggle("active",x===b);});$("toolInfo").textContent=tool==="pen"?"قلم آزاد: با ماوس یا قلم لمسی بنویسید.":tool==="eraser"?"پاک‌کن را روی خطوط بکشید.":tool==="text"?"متن را در کادر پایین بنویسید و روی تخته کلیک کنید.":"از نقطهٔ شروع تا انتهای شکل بکشید.";});});
 $("undo").onclick=function(){objects.pop();redraw();};$("clear").onclick=function(){if(confirm("تمام نوشته‌ها و شکل‌های تخته پاک شوند؟")){objects=[];redraw();}};
-$("save").onclick=function(){var out=document.createElement("canvas"),z=window.devicePixelRatio||1;out.width=canvas.width;out.height=canvas.height;var ox=out.getContext("2d");if(canvasWrap.classList.contains("pdf-mode")){ox.drawImage(pdfCanvas,0,0,out.width,out.height);}else{ox.fillStyle="#174b3b";ox.fillRect(0,0,out.width,out.height);}ox.drawImage(canvas,0,0,out.width,out.height);var a=document.createElement("a");a.download=pdfDoc?"annotated-physics-notes.png":"physics-lab-board.png";a.href=out.toDataURL("image/png");a.click();};
+$("save").onclick=function(){var a=document.createElement("a");a.download="physics-lab-board.png";a.href=canvas.toDataURL("image/png");a.click();};
 document.querySelectorAll("[data-formula]").forEach(function(b){b.addEventListener("click",function(){var pos=.17+(objects.length%6)*.1;objects.push({tool:"text",start:{x:.5,y:pos},text:b.dataset.formula,color:"#f5f2d8",width:3});redraw();});});
 
 // Scientific calculator: a small expression parser (no eval) for safe classroom calculations.
@@ -380,5 +349,5 @@ document.querySelectorAll("[data-formula]").forEach(function(b){b.addEventListen
  $("calculatorClose").addEventListener("click",function(){$("calculatorShortcut").setAttribute("aria-expanded","false");});
 })();
 
-var timer;window.addEventListener("resize",function(){clearTimeout(timer);timer=setTimeout(function(){setup();if(pdfDoc)renderPdfPage();},120);});setup();
+var timer;window.addEventListener("resize",function(){clearTimeout(timer);timer=setTimeout(setup,120);});setup();
 </script></body></html>
