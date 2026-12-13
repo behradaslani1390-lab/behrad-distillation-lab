@@ -10,7 +10,7 @@ h1{font-size:clamp(25px,4vw,43px);margin:0 0 8px;text-shadow:0 2px 9px #0005}.by
 .symbols{display:flex;justify-content:center;gap:clamp(12px,3vw,34px);flex-wrap:wrap;color:#66869d;font:700 13px Georgia,serif;padding:2px 0 10px}.nav{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin:0 0 13px;position:relative;z-index:1}
 button{border:1px solid #bfd0dc;background:#fff;color:#29445e;border-radius:9px;padding:8px 11px;font:inherit;cursor:pointer}button:hover{filter:brightness(.97)}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #80cfe2;outline-offset:2px}
 .nav button{font-size:12px}.nav button.active{background:#165d8d;color:white;border-color:#165d8d;box-shadow:0 3px 8px #1a547333}
-.main{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.28fr);gap:13px;position:relative;z-index:1}.panel{background:#fff;border:1px solid #d1dfe8;border-radius:13px;box-shadow:0 3px 10px #263e5010;min-width:0}
+.main{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.3fr) minmax(245px,.66fr);gap:13px;position:relative;z-index:1;align-items:start}.panel{background:#fff;border:1px solid #d1dfe8;border-radius:13px;box-shadow:0 3px 10px #263e5010;min-width:0}
 .ph{display:flex;justify-content:space-between;align-items:center;gap:9px;padding:13px 15px;border-bottom:1px solid #e3ebf0;background:linear-gradient(90deg,#f1f7fa,#fff);border-radius:13px 13px 0 0}.ph h2{font-size:17px;margin:0}.tag{font-size:10px;background:#e5f4f8;color:#17627d;border:1px solid #b9dce6;padding:5px 8px;border-radius:30px}
 .controls{display:flex;gap:10px;align-items:end;flex-wrap:wrap;padding:12px 14px 5px}.field{display:flex;flex-direction:column;gap:5px;flex:1 1 125px;min-width:110px}.field label{font-size:11px;color:#546a80}.field select{width:100%;border:1px solid #c9d8e2;border-radius:8px;padding:8px;background:#fbfdff;color:#20384f;font:12px Tahoma}.field input[type=range]{width:100%;accent-color:#1476a8}.rangeval{font-size:11px;color:#176d91;font-weight:bold}
 .visual{padding:10px 12px 3px;min-height:280px;display:grid;place-items:center}.visual svg{display:block;width:100%;max-width:650px;height:auto;max-height:370px;background:linear-gradient(#fbfdff,#f4f9fc);border:1px solid #e1eaf0;border-radius:10px}
@@ -24,14 +24,17 @@ button{border:1px solid #bfd0dc;background:#fff;color:#29445e;border-radius:9px;
 .help{margin:14px 2px 0;padding:11px 14px;border:1px dashed #9ab9c9;border-radius:10px;background:#f2f8fb;color:#50697c;font-size:11px;line-height:1.9}.footer{text-align:center;color:#71869a;font-size:10px;padding:13px 4px 3px}
 .notice{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:8px;background:#fff8e9;border:1px solid #f0dfb8;color:#755723;font-size:11px;line-height:1.8;margin:0 0 12px}
 
-.teacher-assistant-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:9px 12px;background:linear-gradient(90deg,#153f32,#1c503e);border-bottom:1px solid #6f8e78;position:relative;z-index:5}
+.assistant-sidebar{background:#fff;border:1px solid #d1dfe8;border-radius:13px;box-shadow:0 4px 16px #20354a18;min-width:0;align-self:start;overflow:visible;position:relative;z-index:4}
+.assistant-sidebar .ph{background:linear-gradient(110deg,#f3f8fa,#fff);border-radius:13px 13px 0 0}
+.assistant-sidebar .ph h2{color:#1b4058}
+.teacher-assistant-row{display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:13px;background:#fff;border-radius:0 0 13px 13px;position:relative;z-index:5}
 .einstein-wrap{position:relative}
-.einstein-button{position:relative;display:flex;align-items:center;gap:8px;border:1px solid #d5bd85;background:linear-gradient(145deg,#fff8e4,#ead8a9);border-radius:13px;padding:5px 11px 5px 6px;min-height:64px;color:#294253;box-shadow:0 3px 8px #071a1444;overflow:visible}
-.einstein-avatar{width:53px;height:60px;flex:0 0 auto;overflow:visible}
-.einstein-caption{font-size:11px;font-weight:800;white-space:nowrap}
+.einstein-button{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;width:100%;border:1px solid #d5bd85;background:linear-gradient(145deg,#fffdf5,#f4ead1);border-radius:13px;padding:9px 10px 11px;min-height:174px;color:#294253;box-shadow:0 3px 8px #071a141c;overflow:visible}
+.einstein-avatar{width:102px;height:116px;flex:0 0 auto;overflow:visible}
+.einstein-caption{font-size:12px;font-weight:800;white-space:nowrap;color:#31536a}
 .einstein-eyes{transform:translate(1px,4px);transition:transform .35s ease}
 .einstein-button.is-active .einstein-eyes{transform:translate(0,-1px)}
-.einstein-hover-hint,.einstein-speech{position:absolute;right:50%;bottom:calc(100% + 13px);transform:translateX(50%) translateY(5px);width:max-content;max-width:min(280px,80vw);padding:9px 13px;border-radius:13px;background:#fff9e8;border:2px solid #c69c53;color:#55411e;font:700 12px Tahoma;box-shadow:0 5px 18px #091a1760;opacity:0;visibility:hidden;transition:.2s;z-index:30;white-space:normal}
+.einstein-hover-hint,.einstein-speech{position:absolute;right:50%;bottom:calc(100% + 13px);transform:translateX(50%) translateY(5px);width:max-content;max-width:min(280px,80vw);padding:9px 13px;border-radius:13px;background:#fff9e8;border:2px solid #c69c53;color:#55411e;font:700 12px Tahoma;box-shadow:0 5px 18px #091a1760;opacity:0;visibility:hidden;transition:.2s;z-index:50;white-space:normal}
 .einstein-hover-hint:after,.einstein-speech:after{content:"";position:absolute;top:100%;right:calc(50% - 8px);border:8px solid transparent;border-top-color:#c69c53}
 .einstein-button:hover .einstein-hover-hint{opacity:1;visibility:visible;transform:translateX(50%) translateY(0)}
 .einstein-button.is-active .einstein-hover-hint{opacity:0;visibility:hidden}
@@ -41,15 +44,15 @@ button{border:1px solid #bfd0dc;background:#fff;color:#29445e;border-radius:9px;
 .einstein-key{position:absolute;top:-20px;left:8px;width:27px;height:27px;display:grid;place-items:center;border-radius:7px;background:#fff1b7;border:2px solid #d9a83b;color:#765014;font:900 19px Georgia,serif;opacity:0;transform:rotate(-25deg) scale(.5)}
 .einstein-button.is-active .einstein-key{opacity:1;animation:key-orbit 1s ease-in-out 2}
 @keyframes key-orbit{0%{transform:translate(0,8px) rotate(-35deg) scale(.5)}40%{transform:translate(10px,-20px) rotate(150deg) scale(1.15)}75%{transform:translate(-5px,-9px) rotate(300deg) scale(1)}100%{transform:translate(0,0) rotate(360deg) scale(1)}}
-.calculator-shortcut{display:flex;align-items:center;gap:8px;border:1px solid #91b9a2;background:#e6f4e9;color:#164b36;border-radius:10px;padding:10px 15px;font-weight:800;font-size:12px}
+.calculator-shortcut{display:flex;justify-content:center;align-items:center;gap:8px;width:100%;border:1px solid #91b9a2;background:#e6f4e9;color:#164b36;border-radius:10px;padding:11px 15px;font-weight:800;font-size:12px}
 .calculator-shortcut span{font-size:21px;color:#1b7657}
-.calculator-panel{width:min(360px,100%);margin-right:auto;background:#f8fbfc;border:2px solid #b98a53;border-radius:14px;padding:11px;box-shadow:0 8px 24px #051b1670;color:#1d3448}
+.calculator-panel{width:100%;margin:0;background:#f8fbfc;border:2px solid #b98a53;border-radius:14px;padding:11px;box-shadow:0 4px 14px #051b1620;color:#1d3448}
 .calculator-panel[hidden]{display:none}
 .calculator-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:9px}
 .calculator-head strong{display:block;font-size:14px}.calculator-head small{display:block;color:#74899a;font-size:9px;letter-spacing:1px;margin-top:3px}
 .calculator-head button{font-size:22px;line-height:1;padding:2px 9px;border:0;background:#e7edf1}
-.calc-expression{width:100%;border:1px solid #bfd0dc;border-radius:8px;padding:10px;background:#fff;color:#163d5b;font:16px Consolas,monospace;text-align:left;direction:ltr}
-.calc-result{min-height:31px;padding:7px 4px 4px;text-align:left;direction:ltr;color:#17694e;font:700 15px Consolas,monospace;overflow-wrap:anywhere}
+.calc-expression{width:100%;border:1px solid #bfd0dc;border-radius:8px;padding:10px;background:#fff;color:#163d5b;font:15px Consolas,monospace;text-align:left;direction:ltr}
+.calc-result{min-height:31px;padding:7px 4px 4px;text-align:left;direction:ltr;color:#17694e;font:700 14px Consolas,monospace;overflow-wrap:anywhere}
 .calc-mode-row{display:flex;align-items:center;gap:7px;margin:3px 0 9px;font-size:10px;color:#64798b}
 .calc-mode-row button{padding:5px 10px;background:#e6f4e9;border-color:#a9cbb4;color:#195b3d;font-size:11px;font-weight:800}
 .calc-note{margin-right:auto;color:#8a9ba8}
@@ -59,7 +62,8 @@ button{border:1px solid #bfd0dc;background:#fff;color:#29445e;border-radius:9px;
 .calc-keys .calc-clear{background:#fff0e8;color:#a14829;border-color:#e8c1ad}
 .calc-keys .calc-equals{background:#17694e;color:white;border-color:#17694e}
 .calc-keys .calc-zero{grid-column:span 2}
-@media(max-width:600px){.teacher-assistant-row{gap:7px}.calculator-panel{width:100%;order:3}.einstein-hover-hint,.einstein-speech{right:0;transform:none}.einstein-button:hover .einstein-hover-hint,.einstein-button.is-active .einstein-speech{transform:none}}
+@media(max-width:1200px){.main{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}.assistant-sidebar{grid-column:1/-1}.teacher-assistant-row{display:grid;grid-template-columns:minmax(180px,.7fr) minmax(180px,1fr);align-items:start}.calculator-panel{grid-column:2;grid-row:1 / span 2}.calculator-shortcut{grid-column:1}}
+@media(max-width:600px){.teacher-assistant-row{display:flex;flex-direction:column}.calculator-panel{width:100%}.einstein-hover-hint,.einstein-speech{right:50%;transform:translateX(50%)}.einstein-button:hover .einstein-hover-hint,.einstein-button.is-active .einstein-speech{transform:translateX(50%)}}
 @media(max-width:980px){.main{grid-template-columns:1fr}.board{min-height:530px}.visual{min-height:240px}}@media(max-width:540px){header{padding-top:20px}.frame{padding:7px;border-width:5px}.readouts{grid-template-columns:repeat(2,minmax(0,1fr))}.field{flex-basis:44%}.ph h2{font-size:14px}.tool{padding:7px;font-size:10px}.board{min-height:780px}.canvas-wrap{min-height:610px}#board{min-height:610px}}
 </style></head>
 <body>
@@ -73,6 +77,15 @@ button{border:1px solid #bfd0dc;background:#fff;color:#29445e;border-radius:9px;
 <div class="main">
 <section class="panel"><div class="ph"><h2 id="moduleTitle">آزمایش فشار هیدروستاتیکی</h2><span class="tag">آزمایش تعاملی</span></div><div class="controls" id="controls"></div><div class="visual" id="visual"></div><div class="readouts" id="readouts"></div><p class="explain" id="explain"></p></section>
 <section class="panel board"><div class="ph"><h2>تختهٔ هوشمند و محاسبات استاد</h2><span class="tag">قلم · شکل · فرمول</span></div>
+<div class="tools" id="tools">
+<button class="tool active" data-tool="pen"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.25V21h3.75L19.81 7.94l-3.75-3.75L3 17.25Z"/><path d="m14.06 6.19 3.75 3.75"/></svg> قلم</button><button class="tool" data-tool="eraser">پاک‌کن</button><button class="tool" data-tool="line">خط</button><button class="tool" data-tool="arrow">پیکان</button><button class="tool" data-tool="rect">مستطیل</button><button class="tool" data-tool="square">مربع</button><button class="tool" data-tool="triangle">مثلث</button><button class="tool" data-tool="cube">مکعب</button><button class="tool" data-tool="ruler">خط‌کش</button><button class="tool" data-tool="text">نوشتن متن</button>
+</div>
+<div class="options"><label>رنگ قلم</label><input id="ink" type="color" value="#f5f2d8"><label>ضخامت</label><input id="width" type="range" min="1" max="12" value="3"><span id="toolInfo" style="font-size:10px;color:#72869a">قلم آزاد: با ماوس یا قلم لمسی بنویسید.</span></div>
+<div class="canvas-wrap"><canvas id="board"></canvas></div>
+<div class="board-bottom"><input id="boardText" type="text" placeholder="متن فارسی یا فرمول را بنویسید، سپس ابزار متن را روی تخته انتخاب کنید"><button id="undo">واگرد</button><button id="clear">پاک‌کردن تخته</button><button id="save">ذخیره تصویر تخته</button></div>
+<div class="formula-strip">
+<button class="formula" data-formula="P = F / A">P = F/A</button><button class="formula" data-formula="P = ρ g h">P = ρgh</button><button class="formula" data-formula="Ptotal = P0 + ρgh">Ptotal = P₀ + ρgh</button><button class="formula" data-formula="ΔP = ρ g Δh">ΔP = ρgΔh</button><button class="formula" data-formula="F1/A1 = F2/A2">F₁/A₁ = F₂/A₂</button><button class="formula" data-formula="FB = ρfluid g Vdisplaced">Fᵦ = ρgV</button>
+</div></section><aside class="assistant-sidebar"><div class="ph"><h2>دستیار کلاس و ماشین‌حساب</h2><span class="tag">ابزار استاد</span></div>
 <div class="teacher-assistant-row">
  <div class="einstein-wrap">
   <button id="einsteinButton" class="einstein-button" type="button" aria-label="باز کردن ماشین‌حساب علمی با دستیار انیشتین">
@@ -115,15 +128,7 @@ button{border:1px solid #bfd0dc;background:#fff;color:#29445e;border-radius:9px;
   </div>
  </section>
 </div>
-<div class="tools" id="tools">
-<button class="tool active" data-tool="pen"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.25V21h3.75L19.81 7.94l-3.75-3.75L3 17.25Z"/><path d="m14.06 6.19 3.75 3.75"/></svg> قلم</button><button class="tool" data-tool="eraser">پاک‌کن</button><button class="tool" data-tool="line">خط</button><button class="tool" data-tool="arrow">پیکان</button><button class="tool" data-tool="rect">مستطیل</button><button class="tool" data-tool="square">مربع</button><button class="tool" data-tool="triangle">مثلث</button><button class="tool" data-tool="cube">مکعب</button><button class="tool" data-tool="ruler">خط‌کش</button><button class="tool" data-tool="text">نوشتن متن</button>
-</div>
-<div class="options"><label>رنگ قلم</label><input id="ink" type="color" value="#f5f2d8"><label>ضخامت</label><input id="width" type="range" min="1" max="12" value="3"><span id="toolInfo" style="font-size:10px;color:#72869a">قلم آزاد: با ماوس یا قلم لمسی بنویسید.</span></div>
-<div class="canvas-wrap"><canvas id="board"></canvas></div>
-<div class="board-bottom"><input id="boardText" type="text" placeholder="متن فارسی یا فرمول را بنویسید، سپس ابزار متن را روی تخته انتخاب کنید"><button id="undo">واگرد</button><button id="clear">پاک‌کردن تخته</button><button id="save">ذخیره تصویر تخته</button></div>
-<div class="formula-strip">
-<button class="formula" data-formula="P = F / A">P = F/A</button><button class="formula" data-formula="P = ρ g h">P = ρgh</button><button class="formula" data-formula="Ptotal = P0 + ρgh">Ptotal = P₀ + ρgh</button><button class="formula" data-formula="ΔP = ρ g Δh">ΔP = ρgΔh</button><button class="formula" data-formula="F1/A1 = F2/A2">F₁/A₁ = F₂/A₂</button><button class="formula" data-formula="FB = ρfluid g Vdisplaced">Fᵦ = ρgV</button>
-</div></section></div>
+</aside></div>
 <div class="help"><b>روش استفاده از تخته:</b> قلم را انتخاب کنید و با ماوس یا قلم نوری بنویسید. برای رسم، ابزار خط، مستطیل، مربع، مثلث، مکعب یا خط‌کش را انتخاب کنید. برای درج نوشته، متن را در کادر وارد کنید و سپس روی تخته کلیک کنید. استاد می‌تواند تمام محاسبات و راه‌حل‌ها را خودش روی تخته بنویسد؛ حل‌گر خودکار سؤال در این نسخه قرار داده نشده است.</div>
 <div class="footer">طراحی آموزشی بر پایهٔ موضوعات و شکل‌های جزوهٔ ارسالی فصل دوم · نمایش مجازی است و جایگزین آزمایش عملی ایمن و تحت نظارت نیست.</div>
 </div></div>
