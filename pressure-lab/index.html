@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>آزمایشگاه فصل دوم فیزیک دهم | Behrad Aslani</title>
+<style>
+:root{--ink:#172b43;--muted:#60748b;--blue:#1769aa;--cyan:#2a9db7;--line:#c7d7e3}*{box-sizing:border-box}body{margin:0;background:#e8eef2;color:var(--ink);font-family:Tahoma,Arial,sans-serif}
+header{padding:24px 18px 16px;background:linear-gradient(120deg,#102b47,#17496e 60%,#176985);color:#fff;text-align:center;position:relative;overflow:hidden;border-bottom:5px solid #d5b078}
+header:before,header:after{content:"ρ   ΔP   F/A   π   g   h   Σ   P=ρgh";position:absolute;top:15px;color:#c2e9f4;font:700 15px Georgia,serif;letter-spacing:8px;opacity:.22;white-space:nowrap}header:before{left:-15px}header:after{right:-15px;top:auto;bottom:10px}
+h1{font-size:clamp(25px,4vw,43px);margin:0 0 8px;text-shadow:0 2px 9px #0005}.byline{font-size:14px;color:#d9edf5}.english{font-size:10px;letter-spacing:2px;color:#add6e4;margin-top:8px}
+.shell{max-width:1450px;margin:18px auto;padding:0 14px 28px}.frame{background:#f9fbfc;border:8px solid #b98a53;border-radius:20px;box-shadow:0 8px 26px #20354a25,inset 0 0 0 2px #e6d3b6;padding:12px;position:relative}.frame:before{content:"";position:absolute;inset:5px;border:1px solid #d7c09e;border-radius:11px;pointer-events:none}
+.symbols{display:flex;justify-content:center;gap:clamp(12px,3vw,34px);flex-wrap:wrap;color:#66869d;font:700 13px Georgia,serif;padding:2px 0 10px}.nav{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin:0 0 13px;position:relative;z-index:1}
+button{border:1px solid #bfd0dc;background:#fff;color:#29445e;border-radius:9px;padding:8px 11px;font:inherit;cursor:pointer}button:hover{filter:brightness(.97)}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #80cfe2;outline-offset:2px}
+.nav button{font-size:12px}.nav button.active{background:#165d8d;color:white;border-color:#165d8d;box-shadow:0 3px 8px #1a547333}
+.main{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:13px;position:relative;z-index:1}.panel{background:#fff;border:1px solid #d1dfe8;border-radius:13px;box-shadow:0 3px 10px #263e5010;min-width:0}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:9px;padding:13px 15px;border-bottom:1px solid #e3ebf0;background:linear-gradient(90deg,#f1f7fa,#fff);border-radius:13px 13px 0 0}.ph h2{font-size:17px;margin:0}.tag{font-size:10px;background:#e5f4f8;color:#17627d;border:1px solid #b9dce6;padding:5px 8px;border-radius:30px}
+.controls{display:flex;gap:10px;align-items:end;flex-wrap:wrap;padding:12px 14px 5px}.field{display:flex;flex-direction:column;gap:5px;flex:1 1 125px;min-width:110px}.field label{font-size:11px;color:#546a80}.field select{width:100%;border:1px solid #c9d8e2;border-radius:8px;padding:8px;background:#fbfdff;color:#20384f;font:12px Tahoma}.field input[type=range]{width:100%;accent-color:#1476a8}.rangeval{font-size:11px;color:#176d91;font-weight:bold}
+.visual{padding:10px 12px 3px;min-height:280px;display:grid;place-items:center}.visual svg{display:block;width:100%;max-width:650px;height:auto;max-height:370px;background:linear-gradient(#fbfdff,#f4f9fc);border:1px solid #e1eaf0;border-radius:10px}
+.readouts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:10px 13px}.readout{background:#f4f8fb;border:1px solid #e0e9ef;border-radius:9px;padding:9px;min-width:0}.readout span{display:block;color:#63788c;font-size:10px;margin-bottom:5px}.readout strong{font-size:clamp(12px,1.3vw,17px);color:#145c87;overflow-wrap:anywhere}
+.explain{margin:0 13px 13px;border-right:3px solid #4ea8bd;background:#f1f8fa;color:#405970;padding:9px 11px;font-size:11px;line-height:1.9;border-radius:0 7px 7px 0}
+.board{display:flex;flex-direction:column;min-height:550px}.tools{display:flex;gap:6px;flex-wrap:wrap;padding:10px;border-bottom:1px solid #e3ebf0}.tool{padding:7px 9px;font-size:11px}.tool.active{background:#174f79;color:#fff;border-color:#174f79}
+.options{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:8px 11px;border-bottom:1px solid #e3ebf0}.options label{font-size:11px;color:#64798c}.options input[type=color]{width:30px;height:26px;border:0;background:none;padding:0}.options input[type=range]{width:90px;accent-color:#1769aa}
+.canvas-wrap{margin:10px;flex:1;min-height:350px;border:1px solid #dbe5ec;border-radius:8px;overflow:hidden;background-color:#fff;background-image:linear-gradient(#edf2f6 1px,transparent 1px),linear-gradient(90deg,#edf2f6 1px,transparent 1px);background-size:24px 24px;touch-action:none}#board{width:100%;height:100%;min-height:350px;display:block;touch-action:none;cursor:crosshair}
+.board-bottom{padding:0 11px 11px;display:flex;gap:7px;flex-wrap:wrap}.board-bottom input{flex:1 1 170px;border:1px solid #cbd9e2;border-radius:8px;padding:9px;font:12px Tahoma;min-width:0}.board-bottom button,.formula{font-size:11px}
+.formula-strip{padding:0 11px 12px;display:flex;gap:6px;flex-wrap:wrap}.formula{font:12px Georgia,serif;direction:ltr}
+.help{margin:14px 2px 0;padding:11px 14px;border:1px dashed #9ab9c9;border-radius:10px;background:#f2f8fb;color:#50697c;font-size:11px;line-height:1.9}.footer{text-align:center;color:#71869a;font-size:10px;padding:13px 4px 3px}
+.notice{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:8px;background:#fff8e9;border:1px solid #f0dfb8;color:#755723;font-size:11px;line-height:1.8;margin:0 0 12px}
+@media(max-width:980px){.main{grid-template-columns:1fr}.board{min-height:530px}.visual{min-height:240px}}@media(max-width:540px){header{padding-top:20px}.frame{padding:7px;border-width:5px}.readouts{grid-template-columns:repeat(2,minmax(0,1fr))}.field{flex-basis:44%}.ph h2{font-size:14px}.tool{padding:7px;font-size:10px}}
+</style></head>
+<body>
+<header><h1>آزمایشگاه فصل دوم فیزیک دهم</h1><div class="byline">ارائه شده توسط بهراد اصلانی | دانش‌آموز رشتهٔ ریاضی</div><div class="english">PHYSICS LABORATORY · GRADE 10 · CHAPTER 02 — FLUID PRESSURE</div></header>
+<div class="shell">
+<div class="notice"><b>نسخهٔ کارگاهی:</b> آزمایش‌ها و تخته در همین مرورگر قابل کنترل‌اند. برای همگام‌سازی زنده بین دستگاه استاد و دانش‌آموزان و تعیین دسترسی امن دو مدیر، در گام بعد باید سرویس آنلاین کلاس متصل شود؛ این نسخه هنوز ورود و همگام‌سازی چندکاربره ندارد.</div>
+<div class="frame"><div class="symbols">ρ　ΔP　F/A　π　g　h　ΣF　P=ρgh　V=Ah　Fᵦ</div>
+<nav class="nav" id="modules">
+<button class="active" data-module="hydro">فشار هیدروستاتیکی</button><button data-module="solid">فشار جامدها</button><button data-module="shapes">ظرف‌های با شکل متفاوت</button><button data-module="communicating">ظروف مرتبط</button><button data-module="barometer">بارومتر توریچلی</button><button data-module="manometer">مانومتر U شکل</button><button data-module="pascal">اصل پاسکال و بالابر</button><button data-module="buoyancy">شناوری و ارشمیدس</button><button data-module="capillary">کشش سطحی و مویینگی</button>
+</nav>
+<div class="main">
+<section class="panel"><div class="ph"><h2 id="moduleTitle">آزمایش فشار هیدروستاتیکی</h2><span class="tag">آزمایش تعاملی</span></div><div class="controls" id="controls"></div><div class="visual" id="visual"></div><div class="readouts" id="readouts"></div><p class="explain" id="explain"></p></section>
+<section class="panel board"><div class="ph"><h2>تختهٔ هوشمند و محاسبات استاد</h2><span class="tag">قلم · شکل · فرمول</span></div>
+<div class="tools" id="tools">
+<button class="tool active" data-tool="pen">✎ قلم</button><button class="tool" data-tool="eraser">پاک‌کن</button><button class="tool" data-tool="line">خط</button><button class="tool" data-tool="arrow">پیکان</button><button class="tool" data-tool="rect">مستطیل</button><button class="tool" data-tool="square">مربع</button><button class="tool" data-tool="triangle">مثلث</button><button class="tool" data-tool="cube">مکعب</button><button class="tool" data-tool="ruler">خط‌کش</button><button class="tool" data-tool="text">نوشتن متن</button>
+</div>
+<div class="options"><label>رنگ قلم</label><input id="ink" type="color" value="#163e68"><label>ضخامت</label><input id="width" type="range" min="1" max="12" value="3"><span id="toolInfo" style="font-size:10px;color:#72869a">قلم آزاد: با ماوس یا قلم لمسی بنویسید.</span></div>
+<div class="canvas-wrap"><canvas id="board"></canvas></div>
+<div class="board-bottom"><input id="boardText" type="text" placeholder="متن فارسی یا فرمول را بنویسید، سپس ابزار متن را روی تخته انتخاب کنید"><button id="undo">واگرد</button><button id="clear">پاک‌کردن تخته</button><button id="save">ذخیره تصویر تخته</button></div>
+<div class="formula-strip">
+<button class="formula" data-formula="P = F / A">P = F/A</button><button class="formula" data-formula="P = ρ g h">P = ρgh</button><button class="formula" data-formula="Ptotal = P0 + ρgh">Ptotal = P₀ + ρgh</button><button class="formula" data-formula="ΔP = ρ g Δh">ΔP = ρgΔh</button><button class="formula" data-formula="F1/A1 = F2/A2">F₁/A₁ = F₂/A₂</button><button class="formula" data-formula="FB = ρfluid g Vdisplaced">Fᵦ = ρgV</button>
+</div></section></div>
+<div class="help"><b>روش استفاده از تخته:</b> قلم را انتخاب کنید و با ماوس یا قلم نوری بنویسید. برای رسم، ابزار خط، مستطیل، مربع، مثلث، مکعب یا خط‌کش را انتخاب کنید. برای درج نوشته، متن را در کادر وارد کنید و سپس روی تخته کلیک کنید. استاد می‌تواند تمام محاسبات و راه‌حل‌ها را خودش روی تخته بنویسد؛ حل‌گر خودکار سؤال در این نسخه قرار داده نشده است.</div>
+<div class="footer">طراحی آموزشی بر پایهٔ موضوعات و شکل‌های جزوهٔ ارسالی فصل دوم · نمایش مجازی است و جایگزین آزمایش عملی ایمن و تحت نظارت نیست.</div>
+</div></div>
+<script>
+var $=function(id){return document.getElementById(id);};
+var rhoMap={water:1000,oil:800,mercury:13600,glycerin:1260};
+var fluidNames={water:"آب",oil:"روغن",mercury:"جیوه (نمایش مجازی)",glycerin:"گلیسیرین"};
+var optionMap={
+fluid:[["water","آب"],["oil","روغن"],["mercury","جیوه (مجازی)"],["glycerin","گلیسیرین"]],
+shape:[["box","مکعب‌مستطیل"],["cylinder","استوانه"],["triangle","ظرف V شکل"],["irregular","ظرف نامنظم"]],
+g:[["10","10 N/kg"],["9.81","9.81 N/kg"]],
+kind:[["same","یک مایع یکسان"],["different","دو مایع نامخلوط"]],
+side:[["left","سمت چپ بیشتر است"],["right","سمت راست بیشتر است"]]
+};
+var modules={
+hydro:{title:"فشار هیدروستاتیکی و نقاط داخل مایع",desc:"فشار ناشی از ستون مایع به چگالی مایع، شتاب گرانش و عمق نقطه بستگی دارد. شکل ظرف به‌تنهایی فشار را در عمق یکسان تغییر نمی‌دهد.",fields:[["fluid","مایع","select","water"],["shape","شکل ظرف","select","box"],["hA","عمق نقطه A","range",35,10,160,5,"cm"],["hB","عمق نقطه B","range",90,10,160,5,"cm"],["g","شتاب گرانش","select","10"]]},
+solid:{title:"فشار در جامدها",desc:"فشار متوسط از تقسیم نیروی عمودی بر سطح تماس به دست می‌آید. با ثابت بودن نیرو، سطح تماس کمتر به معنی فشار بیشتر است.",fields:[["mass","جرم جسم","range",12,1,50,1,"kg"],["area","مساحت تماس","range",40,5,200,5,"cm²"],["g","شتاب گرانش","select","10"]]},
+shapes:{title:"مقایسهٔ فشار در ظرف‌های با شکل متفاوت",desc:"سه ظرف با شکل‌های متفاوت را در نظر بگیر. اگر مایع، عمق و g یکسان باشند، فشار نقاط هم‌عمق یکسان است؛ فشار به شکل ظرف وابسته نیست.",fields:[["fluid","مایع","select","water"],["depth","عمق مشترک","range",80,10,150,5,"cm"],["g","شتاب گرانش","select","10"]]},
+communicating:{title:"ظروف مرتبط و تعادل مایع",desc:"در ظروف مرتبطِ باز که یک مایع یکسان و ساکن دارند، سطح آزاد مایع در شاخه‌ها هم‌ارتفاع می‌شود. در دو مایع نامخلوط، فشار در تراز مشترک برابر است و نسبت چگالی‌ها و ارتفاع ستون‌ها اهمیت دارد.",fields:[["kind","حالت","select","same"],["rho1","چگالی مایع سمت چپ","range",1000,500,14000,100,"kg/m³"],["rho2","چگالی مایع سمت راست","range",13600,500,14000,100,"kg/m³"],["h1","ارتفاع ستون چپ","range",30,5,80,1,"cm"]]},
+barometer:{title:"بارومتر جیوه‌ای توریچلی",desc:"در بارومتر، فضای بالای ستون جیوه تقریباً خلأ توریچلی است. فشار هوا به ستون جیوه تکیه‌گاه می‌دهد؛ در تراز یکسان داخل جیوه، فشارها برابرند. با افزایش ارتفاع جغرافیایی، فشار جو و ارتفاع ستون معمولاً کاهش می‌یابد.",fields:[["height","ارتفاع ستون جیوه","range",76,20,80,1,"cm"],["altitude","ارتفاع از سطح دریا","range",0,0,6000,250,"m"],["g","شتاب گرانش","select","10"]]},
+manometer:{title:"فشارسنج و مانومتر U شکل",desc:"در مانومتر، دو نقطه در یک مایع پیوسته و ساکن که در یک تراز افقی باشند فشار برابر دارند. اختلاف ارتفاع ستون‌ها برای یافتن اختلاف فشار دو سمت به کار می‌رود.",fields:[["fluid","مایع مانومتر","select","mercury"],["delta","اختلاف ارتفاع ستون‌ها","range",24,2,70,1,"cm"],["side","فشار کدام سمت بیشتر است؟","select","left"],["g","شتاب گرانش","select","10"]]},
+pascal:{title:"اصل پاسکال و بالابر هیدرولیکی",desc:"طبق اصل پاسکال، تغییر فشار واردشده به شارهٔ محصور به همهٔ نقاط شاره و دیواره‌ها منتقل می‌شود. در بالابر ایده‌آل، فشار دو پیستون برابر است؛ نیروی بیشتر با سطح بزرگ‌تر به دست می‌آید.",fields:[["a1","مساحت پیستون کوچک","range",4,1,30,1,"cm²"],["a2","مساحت پیستون بزرگ","range",40,5,150,5,"cm²"],["f1","نیروی وارد بر پیستون کوچک","range",25,1,200,1,"N"],["x1","جابجایی پیستون کوچک","range",20,1,60,1,"cm"]]},
+buoyancy:{title:"نیروی شناوری و اصل ارشمیدس",desc:"نیروی شناوری برابر وزن شارهٔ جابه‌جا شده است و جهت آن رو به بالاست. با مقایسهٔ نیروی شناوری و وزن جسم، حالت شناوری، تعادل یا فرورفتن بررسی می‌شود.",fields:[["rhoFluid","چگالی شاره","range",1000,500,14000,100,"kg/m³"],["rhoObj","چگالی جسم","range",700,100,15000,100,"kg/m³"],["volume","حجم جسم","range",5,1,20,1,"L"],["fraction","درصد حجم فرورفته","range",60,0,100,5,"%"],["g","شتاب گرانش","select","10"]]},
+capillary:{title:"کشش سطحی و مویینگی",desc:"کشش سطحی باعث می‌شود سطح مایع مانند پوسته‌ای کشیده رفتار کند. در لولهٔ مویین، برهم‌کنش چسبندگی مایع به شیشه و هم‌چسبی مولکول‌های مایع می‌تواند بالا‌روی یا پایین‌روی سطح را ایجاد کند.",fields:[["fluid","مایع","select","water"],["radius","شعاع لولهٔ مویین","range",1,1,6,1,"mm"]]}
+};
+var defaults={
+hydro:{fluid:"water",shape:"box",hA:35,hB:90,g:"10"},solid:{mass:12,area:40,g:"10"},shapes:{fluid:"water",depth:80,g:"10"},
+communicating:{kind:"same",rho1:1000,rho2:13600,h1:30},barometer:{height:76,altitude:0,g:"10"},
+manometer:{fluid:"mercury",delta:24,side:"left",g:"10"},pascal:{a1:4,a2:40,f1:25,x1:20},
+buoyancy:{rhoFluid:1000,rhoObj:700,volume:5,fraction:60,g:"10"},capillary:{fluid:"water",radius:1}
+};
+var state=JSON.parse(JSON.stringify(defaults)),current="hydro";
+function selectOptions(key){if(key==="fluid")return optionMap.fluid;if(key==="shape")return optionMap.shape;if(key==="g")return optionMap.g;if(key==="kind")return optionMap.kind;if(key==="side")return optionMap.side;return [];}
+function buildField(f){var k=f[0],label=f[1],type=f[2],v=state[current][k];if(type==="select"){return '<div class="field"><label>'+label+'</label><select data-key="'+k+'">'+selectOptions(k).map(function(o){return '<option value="'+o[0]+'" '+(String(v)===o[0]?"selected":"")+'>'+o[1]+'</option>';}).join("")+'</select></div>';}return '<div class="field"><label>'+label+'</label><input type="range" data-key="'+k+'" min="'+f[4]+'" max="'+f[5]+'" step="'+f[6]+'" value="'+v+'"><span class="rangeval" data-val="'+k+'">'+v+' '+(f[7]||"")+'</span></div>';}
+function fmt(v,d){return Number(v).toLocaleString("fa-IR",{maximumFractionDigits:d||0});}
+function box(a,b){return '<div class="readout"><span>'+a+'</span><strong>'+b+'</strong></div>';}
+function svg(body){return '<svg viewBox="0 0 620 310" role="img" aria-label="شبیه‌سازی آموزشی فیزیک">'+body+'</svg>';}
+function controls(){ $("controls").innerHTML=modules[current].fields.map(buildField).join("");$("controls").querySelectorAll("[data-key]").forEach(function(el){var fn=function(){var k=el.dataset.key;state[current][k]=el.tagName==="SELECT"?el.value:Number(el.value);var q=$("controls").querySelector('[data-val="'+k+'"]');if(q)q.textContent=el.value+" "+(modules[current].fields.filter(function(f){return f[0]===k;})[0][7]||"");diagram();};el.addEventListener(el.tagName==="SELECT"?"change":"input",fn);});}
+function diagram(){
+var s=state[current],r="",read="";
+if(current==="hydro"){
+var rho=rhoMap[s.fluid],g=+s.g,pA=rho*g*s.hA/100,pB=rho*g*s.hB/100,outline=s.shape==="cylinder"?"M205 66 Q310 38 415 66 L415 252 Q310 280 205 252 Z":s.shape==="triangle"?"M205 66 L415 66 L355 252 L265 252 Z":s.shape==="irregular"?"M205 66 L415 66 L400 120 L425 166 L390 252 L220 252 L195 180 L215 130 Z":"M205 66 H415 V252 H205 Z",top=72+(160-Math.min(150,Math.max(10,s.hB))*1.05),yA=72+Math.min(150,s.hA)*1.05,yB=72+Math.min(150,s.hB)*1.05;
+r=svg('<defs><clipPath id="vc"><path d="'+outline+'"/></clipPath></defs><path d="'+outline+'" fill="#f3fbff" stroke="#52758b" stroke-width="4"/><rect x="185" y="'+top+'" width="250" height="'+(260-top)+'" fill="#73c5df" opacity=".58" clip-path="url(#vc)"/><path d="M190 '+top+' Q310 '+(top-5)+' 430 '+top+'" stroke="#2689ad" stroke-width="3" fill="none"/><circle cx="310" cy="'+yA+'" r="7" fill="#d64d46" stroke="white" stroke-width="2"/><circle cx="310" cy="'+yB+'" r="7" fill="#e1a52a" stroke="white" stroke-width="2"/><path d="M442 72 V'+yB+' M435 72 H449 M435 '+yB+' H449" stroke="#1769aa" stroke-width="2"/><text x="458" y="'+((72+yB)/2)+'" font-size="15" fill="#1769aa">hB</text><text x="330" y="'+(yA-12)+'" font-size="15" fill="#a3322b">A</text><text x="330" y="'+(yB-12)+'" font-size="15" fill="#a66c08">B</text><text x="310" y="35" text-anchor="middle" font-size="16" fill="#294a60">مایع: '+fluidNames[s.fluid]+'</text>');
+read=box("فشار پیمانه‌ای در A",fmt(pA,1)+" Pa")+box("فشار پیمانه‌ای در B",fmt(pB,1)+" Pa")+box("اختلاف فشار B و A",fmt(Math.abs(pB-pA),1)+" Pa");
+}
+if(current==="solid"){
+var force=s.mass*+s.g,area=s.area/10000,p=force/area;
+r=svg('<path d="M220 105 L370 105 L420 155 L270 155 Z" fill="#dfeaf1" stroke="#426981" stroke-width="3"/><path d="M220 105 V210 L270 260 V155 Z" fill="#a9c5d5" stroke="#426981" stroke-width="3"/><path d="M270 155 V260 L420 210 V155 Z" fill="#c7dbe6" stroke="#426981" stroke-width="3"/><path d="M320 45 V92 M310 82 L320 95 L330 82" stroke="#d34e48" stroke-width="4" fill="none"/><text x="345" y="43" font-size="16" fill="#a23c36">F = mg</text><path d="M270 265 H420" stroke="#1769aa" stroke-width="4"/><text x="345" y="291" text-anchor="middle" font-size="15" fill="#1769aa">A = '+s.area+' cm²</text>');
+read=box("وزن جسم F=mg",fmt(force,1)+" N")+box("مساحت تماس",fmt(s.area,0)+" cm²")+box("فشار P=F/A",fmt(p,1)+" Pa");
+}
+if(current==="shapes"){
+var rho2=rhoMap[s.fluid],p2=rho2*(+s.g)*(+s.depth)/100;
+r=svg('<g fill="#9dd8ea" fill-opacity=".52" stroke="#426981" stroke-width="3"><path d="M60 75 H205 V245 H60 Z"/><path d="M250 75 Q325 40 400 75 V245 Q325 278 250 245 Z"/><path d="M450 75 L585 75 L550 245 L485 245 Z"/></g><g stroke="#2684a5" stroke-width="3"><path d="M60 130 H205 M250 130 Q325 124 400 130 M450 130 L585 130"/></g><g fill="#d54b43" stroke="white" stroke-width="2"><circle cx="132" cy="210" r="7"/><circle cx="325" cy="210" r="7"/><circle cx="517" cy="210" r="7"/></g><g font-size="15" fill="#a73d37"><text x="135" y="196">A</text><text x="328" y="196">B</text><text x="520" y="196">C</text></g><text x="310" y="35" text-anchor="middle" font-size="16" fill="#294a60">عمق یکسان · مایع یکسان · فشار برابر</text><text x="310" y="285" text-anchor="middle" font-size="14" fill="#1769aa">h = '+s.depth+' cm</text>');
+read=box("فشار در A",fmt(p2,1)+" Pa")+box("فشار در B",fmt(p2,1)+" Pa")+box("فشار در C",fmt(p2,1)+" Pa");
+}
+if(current==="communicating"){
+var diff=s.kind==="different",r1=+s.rho1,r2=+s.rho2,h1=+s.h1,h2=diff?r1/r2*h1:h1,y1=220-h1*1.55,y2=220-h2*1.55;
+r=svg('<path d="M165 55 V245 H455 V55" fill="none" stroke="#56758a" stroke-width="5"/><path d="M169 '+y1+' V241 H451 V'+y2+'" fill="none" stroke="#60b7d5" stroke-width="2"/><rect x="169" y="'+y1+'" width="282" height="'+(245-y1)+'" fill="#7bc9de" opacity=".48"/><path d="M169 '+y1+' H300" stroke="#287f9e" stroke-width="3"/><path d="M300 '+y2+' H451" stroke="#c28c3b" stroke-width="3"/><path d="M310 '+y1+' V'+y2+'" stroke="#c28c3b" stroke-width="3" stroke-dasharray="5 4"/><text x="120" y="'+(y1+5)+'" font-size="14" fill="#1769aa">h₁</text><text x="475" y="'+(y2+5)+'" font-size="14" fill="#9b6b28">h₂</text><text x="310" y="28" text-anchor="middle" font-size="15" fill="#294a60">'+(diff?"دو مایع نامخلوط":"یک مایع یکسان")+'</text><text x="310" y="285" text-anchor="middle" font-size="13" fill="#526f84">'+(diff?"در تراز مشترک: ρ₁h₁ = ρ₂h₂":"سطح آزاد در شاخه‌ها هم‌ارتفاع است")+'</text>');
+read=box("ارتفاع چپ h₁",fmt(h1,1)+" cm")+box("ارتفاع راست h₂",fmt(h2,1)+" cm")+box("نسبت ارتفاع‌ها",fmt(h2/h1,2));
+}
+if(current==="barometer"){
+var h=+s.height,alt=+s.altitude,g=+s.g,p3=13600*g*h/100,expected=76*Math.exp(-alt/8400),y=220-h*1.85;
+r=svg('<rect x="205" y="215" width="220" height="58" rx="8" fill="#d6e5ec" stroke="#5d7a8d" stroke-width="3"/><path d="M285 45 H345 V242 H285 Z" fill="#eef7fb" stroke="#52778d" stroke-width="4"/><rect x="289" y="'+y+'" width="52" height="'+(242-y)+'" fill="#9da8b0" opacity=".92"/><rect x="289" y="49" width="52" height="'+Math.max(0,y-49)+'" fill="#f9fcff"/><text x="315" y="34" text-anchor="middle" font-size="13" fill="#587184">خلأ توریچلی</text><path d="M365 '+y+' V242 M357 '+y+' H374 M357 242 H374" stroke="#b37a23" stroke-width="2"/><text x="390" y="'+((y+242)/2)+'" font-size="14" fill="#94651e">h='+h+'cm</text><path d="M185 215 Q315 205 445 215" fill="none" stroke="#5d7a8d" stroke-width="3"/><text x="315" y="292" text-anchor="middle" font-size="14" fill="#294a60">مخزن جیوه · فشار جو بر سطح مخزن</text>');
+read=box("فشار متناظر ستون",fmt(p3,0)+" Pa")+box("ارتفاع تقریبی ستون در بلندی انتخابی",fmt(expected,1)+" cmHg")+box("ارتفاع از سطح دریا",fmt(alt,0)+" m");
+}
+if(current==="manometer"){
+var rho3=rhoMap[s.fluid],dh=+s.delta,g3=+s.g,dp=rho3*g3*dh/100,left=s.side==="left",yl=left?145:190,yr=left?190:145;
+r=svg('<path d="M190 60 V235 Q190 270 230 270 H390 Q430 270 430 235 V60" fill="none" stroke="#5c798c" stroke-width="7"/><path d="M194 '+yl+' V235 Q194 265 230 265 H390 Q426 265 426 235 V'+yr+'" fill="none" stroke="#5aaecb" stroke-width="2"/><path d="M194 '+yl+' V235 Q194 265 230 265 H390 Q426 265 426 235 V'+yr+' L426 265 H194 Z" fill="#83cada" opacity=".6"/><path d="M455 '+Math.min(yl,yr)+' V'+Math.max(yl,yr)+' M447 '+Math.min(yl,yr)+' H463 M447 '+Math.max(yl,yr)+' H463" stroke="#bb802e" stroke-width="2"/><text x="474" y="'+((yl+yr)/2)+'" font-size="14" fill="#93651c">Δh='+dh+'cm</text><text x="190" y="38" text-anchor="middle" font-size="13" fill="#355970">P چپ</text><text x="430" y="38" text-anchor="middle" font-size="13" fill="#355970">P راست</text><text x="310" y="298" text-anchor="middle" font-size="13" fill="#536f84">مایع مانومتر: '+fluidNames[s.fluid]+'</text>');
+read=box("اندازهٔ اختلاف فشار",fmt(dp,1)+" Pa")+box("چگالی مایع مانومتر",fmt(rho3,0)+" kg/m³")+box("سمت پرفشار",left?"چپ":"راست");
+}
+if(current==="pascal"){
+var a1=+s.a1,a2=+s.a2,f1=+s.f1,x1=+s.x1,f2=f1*a2/a1,x2=x1*a1/a2;
+r=svg('<path d="M100 210 V170 H250 V210 H370 V170 H520 V210" fill="#b9dce7" fill-opacity=".4" stroke="#52778d" stroke-width="4"/><path d="M100 210 H520 V250 H100 Z" fill="#80c7dc" opacity=".36"/><rect x="150" y="75" width="50" height="95" fill="#e2edf2" stroke="#466b82" stroke-width="3"/><rect x="405" y="35" width="85" height="135" fill="#e2edf2" stroke="#466b82" stroke-width="3"/><path d="M175 28 V68 M165 58 L175 72 L185 58" stroke="#c64d47" stroke-width="4" fill="none"/><path d="M447 12 V28 M437 18 L447 32 L457 18" stroke="#2b8aaf" stroke-width="4" fill="none"/><text x="175" y="18" text-anchor="middle" font-size="14" fill="#a33b37">F₁</text><text x="447" y="15" text-anchor="middle" font-size="14" fill="#176b91">F₂</text><text x="175" y="150" text-anchor="middle" font-size="14" fill="#294a60">A₁</text><text x="447" y="150" text-anchor="middle" font-size="14" fill="#294a60">A₂</text><text x="310" y="290" text-anchor="middle" font-size="14" fill="#294a60">شارهٔ محصور · انتقال فشار در همه جهت‌ها</text>');
+read=box("نیروی پیستون بزرگ F₂",fmt(f2,1)+" N")+box("نسبت نیروها F₂/F₁",fmt(a2/a1,2))+box("جابجایی پیستون بزرگ x₂",fmt(x2,1)+" cm");
+}
+if(current==="buoyancy"){
+var rf=+s.rhoFluid,ro=+s.rhoObj,V=+s.volume/1000,frac=+s.fraction/100,g4=+s.g,fb=rf*g4*V*frac,w=ro*g4*V,net=fb-w,top=235-frac*125;
+r=svg('<path d="M140 55 V250 H480 V55" fill="none" stroke="#56758a" stroke-width="5"/><rect x="145" y="135" width="330" height="110" fill="#76c5de" opacity=".42"/><path d="M145 135 Q300 130 475 135" stroke="#278eae" stroke-width="3" fill="none"/><rect x="272" y="'+top+'" width="76" height="'+(235-top)+'" fill="#e3b65d" stroke="#9e7128" stroke-width="3" rx="6"/><path d="M310 '+(top-38)+' V'+(top-6)+' M300 '+(top-18)+' L310 '+(top-3)+' L320 '+(top-18)+'" stroke="#247ba0" stroke-width="4" fill="none"/><path d="M310 '+(top+20)+' V'+(top+65)+' M300 '+(top+53)+' L310 '+(top+68)+' L320 '+(top+53)+'" stroke="#bd5147" stroke-width="4" fill="none"/><text x="340" y="'+(top-22)+'" font-size="14" fill="#176b91">Fᵦ</text><text x="340" y="'+(top+50)+'" font-size="14" fill="#a43c36">W</text><text x="310" y="287" text-anchor="middle" font-size="13" fill="#526f84">حجم فرورفته: '+fmt(frac*100,0)+'٪</text>');
+read=box("نیروی شناوری Fᵦ",fmt(fb,2)+" N")+box("وزن جسم W",fmt(w,2)+" N")+box("Fᵦ − W",fmt(net,2)+" N");
+}
+if(current==="capillary"){
+var water=s.fluid==="water",rad=+s.radius,heights=water?[180/rad,90/rad,45/rad]:[45/rad,22/rad,11/rad],xs=[190,310,430],ws=[8,14,24],parts="";
+for(var i=0;i<3;i++){var lev=Math.max(55,210-Math.min(125,heights[i]));parts+='<rect x="'+(xs[i]-ws[i]/2)+'" y="70" width="'+ws[i]+'" height="180" fill="#edf6fa" stroke="#60849a" stroke-width="3"/><rect x="'+(xs[i]-ws[i]/2+2)+'" y="'+lev+'" width="'+(ws[i]-4)+'" height="'+(250-lev)+'" fill="#73bfd5" opacity=".55"/><text x="'+xs[i]+'" y="275" text-anchor="middle" font-size="12" fill="#526f84">'+["باریک","متوسط","پهن"][i]+'</text>';}
+r=svg('<rect x="65" y="210" width="490" height="65" rx="6" fill="#8bcde0" opacity=".28" stroke="#64879a" stroke-width="3"/>'+parts+'<text x="310" y="35" text-anchor="middle" font-size="16" fill="#294a60">'+(water?"بالا‌روی مویین آب (نمایش مفهومی)":"رفتار سطح جیوه در لولهٔ باریک (نمایش مفهومی)")+'</text>');
+read=box("مایع انتخاب‌شده",fluidNames[s.fluid])+box("شعاع لوله",fmt(rad,0)+" mm")+box("اثر قطر کمتر","بالا‌روی بیشتر در آب");
+}
+$("visual").innerHTML=r;$("readouts").innerHTML=read;
+}
+function choose(m){current=m;document.querySelectorAll("#modules button").forEach(function(b){b.classList.toggle("active",b.dataset.module===m);});$("moduleTitle").textContent=modules[m].title;$("explain").textContent=modules[m].desc;controls();diagram();}
+document.querySelectorAll("#modules button").forEach(function(b){b.addEventListener("click",function(){choose(b.dataset.module);});});choose("hydro");
+// تختهٔ رسم: مسیرها با مختصات نسبی ذخیره می‌شوند تا در تغییر اندازه پاک نشوند.
+var canvas=$("board"),ctx=canvas.getContext("2d"),objects=[],tool="pen",draft=null;
+function dims(){var r=canvas.getBoundingClientRect();return {w:r.width,h:r.height};}
+function setup(){var r=canvas.getBoundingClientRect(),d=window.devicePixelRatio||1;canvas.width=Math.max(1,Math.floor(r.width*d));canvas.height=Math.max(1,Math.floor(r.height*d));ctx.setTransform(d,0,0,d,0,0);redraw();}
+function point(e){var r=canvas.getBoundingClientRect();return {x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height};}
+function paint(o){var z=dims(),p=o.points||[],c=o.tool==="eraser"?"#ffffff":o.color||"#163e68";ctx.save();ctx.strokeStyle=c;ctx.fillStyle=c;ctx.lineWidth=(o.width||3)*(o.tool==="eraser"?4:1);ctx.lineCap="round";ctx.lineJoin="round";var X=function(v){return v.x*z.w;},Y=function(v){return v.y*z.h;};
+if(o.tool==="pen"||o.tool==="eraser"){if(p.length){ctx.beginPath();ctx.moveTo(X(p[0]),Y(p[0]));for(var i=1;i<p.length;i++)ctx.lineTo(X(p[i]),Y(p[i]));ctx.stroke();}}
+else if(o.tool==="text"){ctx.font="20px Tahoma";ctx.direction="rtl";ctx.textAlign="right";ctx.fillText(o.text||"",X(o.start),Y(o.start));}
+else if(o.start&&o.end){var a=o.start,b=o.end,dx=X(b)-X(a),dy=Y(b)-Y(a);ctx.beginPath();
+if(o.tool==="line"||o.tool==="ruler"||o.tool==="arrow"){ctx.moveTo(X(a),Y(a));ctx.lineTo(X(b),Y(b));ctx.stroke();if(o.tool==="arrow"){var ang=Math.atan2(dy,dx),len=13;ctx.beginPath();ctx.moveTo(X(b),Y(b));ctx.lineTo(X(b)-len*Math.cos(ang-.5),Y(b)-len*Math.sin(ang-.5));ctx.moveTo(X(b),Y(b));ctx.lineTo(X(b)-len*Math.cos(ang+.5),Y(b)-len*Math.sin(ang+.5));ctx.stroke();}if(o.tool==="ruler"){var ln=Math.hypot(dx,dy),an=Math.atan2(dy,dx);ctx.beginPath();for(var t=0;t<=ln;t+=12){var xx=X(a)+Math.cos(an)*t,yy=Y(a)+Math.sin(an)*t,sz=(Math.round(t/12)%5===0)?9:5;ctx.moveTo(xx-Math.sin(an)*sz,yy+Math.cos(an)*sz);ctx.lineTo(xx+Math.sin(an)*sz,yy-Math.cos(an)*sz);}ctx.stroke();}}
+else if(o.tool==="rect"||o.tool==="square"){var sw=dx,sh=dy;if(o.tool==="square"){var n=Math.max(Math.abs(dx),Math.abs(dy));sw=Math.sign(dx||1)*n;sh=Math.sign(dy||1)*n;}ctx.strokeRect(X(a),Y(a),sw,sh);}
+else if(o.tool==="triangle"){ctx.moveTo(X(a),Y(b));ctx.lineTo(X(b),Y(b));ctx.lineTo((X(a)+X(b))/2,Y(a));ctx.closePath();ctx.stroke();}
+else if(o.tool==="cube"){var x=X(a),y=Y(a),ox=dx*.28,oy=-dy*.22;ctx.moveTo(x,y);ctx.lineTo(x+dx,y);ctx.lineTo(x+dx,y+dy);ctx.lineTo(x,y+dy);ctx.closePath();ctx.moveTo(x,y);ctx.lineTo(x+ox,y+oy);ctx.lineTo(x+dx+ox,y+oy);ctx.lineTo(x+dx,y);ctx.moveTo(x+dx,y);ctx.lineTo(x+dx+ox,y+oy);ctx.lineTo(x+dx+ox,y+dy+oy);ctx.lineTo(x+dx,y+dy);ctx.moveTo(x+dx+ox,y+dy+oy);ctx.lineTo(x+ox,y+dy+oy);ctx.lineTo(x,y+dy);ctx.stroke();}}
+ctx.restore();}
+function redraw(){var z=dims();ctx.clearRect(0,0,z.w,z.h);objects.forEach(paint);if(draft)paint(draft);}
+canvas.addEventListener("pointerdown",function(e){e.preventDefault();canvas.setPointerCapture(e.pointerId);var p=point(e),c=$("ink").value,w=+$("width").value;if(tool==="text"){var t=$("boardText").value.trim();if(t){objects.push({tool:"text",start:p,text:t,color:c,width:w});redraw();}return;}if(tool==="pen"||tool==="eraser")draft={tool:tool,points:[p],color:c,width:w};else draft={tool:tool,start:p,end:p,color:c,width:w};redraw();});
+canvas.addEventListener("pointermove",function(e){if(!draft)return;e.preventDefault();var p=point(e);if(draft.points)draft.points.push(p);else draft.end=p;redraw();});
+function endDraw(){if(draft){objects.push(draft);draft=null;redraw();}}
+canvas.addEventListener("pointerup",endDraw);canvas.addEventListener("pointercancel",endDraw);canvas.addEventListener("lostpointercapture",endDraw);
+document.querySelectorAll("[data-tool]").forEach(function(b){b.addEventListener("click",function(){tool=b.dataset.tool;document.querySelectorAll("[data-tool]").forEach(function(x){x.classList.toggle("active",x===b);});$("toolInfo").textContent=tool==="pen"?"قلم آزاد: با ماوس یا قلم لمسی بنویسید.":tool==="eraser"?"پاک‌کن را روی خطوط بکشید.":tool==="text"?"متن را در کادر پایین بنویسید و روی تخته کلیک کنید.":"از نقطهٔ شروع تا انتهای شکل بکشید.";});});
+$("undo").onclick=function(){objects.pop();redraw();};$("clear").onclick=function(){if(confirm("تمام نوشته‌ها و شکل‌های تخته پاک شوند؟")){objects=[];redraw();}};
+$("save").onclick=function(){var a=document.createElement("a");a.download="physics-lab-board.png";a.href=canvas.toDataURL("image/png");a.click();};
+document.querySelectorAll("[data-formula]").forEach(function(b){b.addEventListener("click",function(){var pos=.17+(objects.length%6)*.1;objects.push({tool:"text",start:{x:.5,y:pos},text:b.dataset.formula,color:"#183f67",width:3});redraw();});});
+var timer;window.addEventListener("resize",function(){clearTimeout(timer);timer=setTimeout(setup,120);});setup();
+</script></body></html>
