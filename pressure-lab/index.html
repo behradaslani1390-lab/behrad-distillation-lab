@@ -122,8 +122,8 @@ body{background:radial-gradient(ellipse at 50% -10%,#25313c,#080b10 65%)!importa
 .help{background:#171e23!important;color:#d7c7a6!important;border-color:#8c7043!important}.footer{color:#9e937a!important}
 #physicsIntro{position:fixed;inset:0;z-index:99999;background:radial-gradient(circle at 50% 45%,#202c34,#06080d 70%);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:9px;padding:18px;transition:opacity .8s,visibility .8s}
 #physicsIntro.intro-out{opacity:0;visibility:hidden;pointer-events:none}.intro-title{font:900 clamp(32px,6vw,65px) Georgia,Tahoma;color:#f1d18a;text-shadow:0 0 8px #e2b251,0 0 28px #b2792b;text-align:center}.intro-sub{font:700 10px Georgia;color:#d9bd7d;letter-spacing:3px}.newton-scene{width:min(640px,94vw);max-height:42vh;filter:drop-shadow(0 13px 20px #0009)}
-.apple{transform:translate(75px,42px);animation:applefall 7s ease-in forwards}.newton-person{transform-origin:350px 170px;animation:newtonup 7s ease-in-out forwards}
-@keyframes applefall{0%,25%{transform:translate(75px,42px)}42%{transform:translate(75px,157px)}48%{transform:translate(75px,147px)}55%{transform:translate(75px,180px)}100%{transform:translate(75px,240px)}}
+.apple{transform:translate(350px,42px);animation:applefall 7s ease-in forwards}.newton-person{transform-origin:350px 170px;animation:newtonup 7s ease-in-out forwards}
+@keyframes applefall{0%,25%{transform:translate(350px,42px)}42%{transform:translate(350px,157px)}48%{transform:translate(350px,147px)}55%{transform:translate(350px,180px)}100%{transform:translate(350px,240px)}}
 @keyframes newtonup{0%,48%{transform:translateY(0)}58%{transform:translateY(-13px) rotate(-2deg)}72%,100%{transform:translateY(-9px)}}
 .intro-caption{color:#e6d6b2;font-size:13px}#introSkip{background:#201a10;color:#e8cb85;border:1px solid #b28a44;border-radius:20px;padding:8px 18px;font:12px Tahoma}.intro-count{position:absolute;bottom:18px;color:#9e936f;font:10px Consolas;letter-spacing:2px}.intro-count span{color:#f3d28b}
 @media(max-width:1250px){.main{grid-template-columns:1fr 1fr!important}.cosmos-panel{grid-column:1/-1}.cosmos-copy{display:grid;grid-template-columns:1fr 1fr}.cosmos-copy>*{min-width:0}}
@@ -256,7 +256,7 @@ communicating:{title:"ظروف مرتبط و تعادل مایع",desc:"در ظ�
 barometer:{title:"بارومتر جیوه‌ای توریچلی",desc:"در بارومتر، فضای بالای ستون جیوه تقریباً خلأ توریچلی است. فشار هوا به ستون جیوه تکیه‌گاه می‌دهد؛ در تراز یکسان داخل جیوه، فشارها برابرند. با افزایش ارتفاع جغرافیایی، فشار جو و ارتفاع ستون معمولاً کاهش می‌یابد.",fields:[["height","ارتفاع ستون جیوه","range",76,20,80,1,"cm"],["altitude","ارتفاع از سطح دریا","range",0,0,6000,250,"m"],["g","شتاب گرانش","select","10"]]},
 manometer:{title:"فشارسنج و مانومتر U شکل",desc:"در مانومتر، دو نقطه در یک مایع پیوسته و ساکن که در یک تراز افقی باشند فشار برابر دارند. اختلاف ارتفاع ستون‌ها برای یافتن اختلاف فشار دو سمت به کار می‌رود.",fields:[["fluid","مایع مانومتر","select","mercury"],["delta","اختلاف ارتفاع ستون‌ها","range",24,2,70,1,"cm"],["side","فشار کدام سمت بیشتر است؟","select","left"],["g","شتاب گرانش","select","10"]]},
 pascal:{title:"اصل پاسکال و بالابر هیدرولیکی",desc:"طبق اصل پاسکال، تغییر فشار واردشده به شارهٔ محصور به همهٔ نقاط شاره و دیواره‌ها منتقل می‌شود. در بالابر ایده‌آل، فشار دو پیستون برابر است؛ نیروی بیشتر با سطح بزرگ‌تر به دست می‌آید.",fields:[["a1","مساحت پیستون کوچک","range",4,1,30,1,"cm²"],["a2","مساحت پیستون بزرگ","range",40,5,150,5,"cm²"],["f1","نیروی وارد بر پیستون کوچک","range",25,1,200,1,"N"],["x1","جابجایی پیستون کوچک","range",20,1,60,1,"cm"]]},
-buoyancy:{title:"نیروی شناوری و اصل ارشمیدس",desc:"نیروی شناوری برابر وزن شارهٔ جابه‌جا شده است و جهت آن رو به بالاست. با مقایسهٔ نیروی شناوری و وزن جسم، حالت شناوری، تعادل یا فرورفتن بررسی می‌شود.",fields:[["rhoFluid","چگالی شاره","range",1000,500,14000,100,"kg/m³"],["rhoObj","چگالی جسم","range",700,100,15000,100,"kg/m³"],["volume","حجم جسم","range",5,1,20,1,"L"],["fraction","درصد حجم فرورفته","range",60,0,100,5,"%"],["g","شتاب گرانش","select","10"]]},
+buoyancy:{title:"نیروی شناوری و اصل ارشمیدس",desc:"نیروی شناوری برابر وزن شارهٔ جابه‌جا شده است. لغزندهٔ درصد فرورفتگی، حالت انتخاب‌شده را نشان می‌دهد؛ در حالت شناوری آزاد، سهم فرورفتگی تعادلی از نسبت چگالی جسم به شاره به دست می‌آید.",fields:[["rhoFluid","چگالی شاره","range",1000,500,14000,100,"kg/m³"],["rhoObj","چگالی جسم","range",700,100,15000,100,"kg/m³"],["volume","حجم جسم","range",5,1,20,1,"L"],["fraction","درصد حجم فرورفته","range",60,0,100,5,"%"],["g","شتاب گرانش","select","10"]]},
 capillary:{title:"کشش سطحی و مویینگی",desc:"ارتفاع مویین از رابطهٔ ژورین به دست می‌آید. برای شیشهٔ تمیز، آب با زاویهٔ تماس نزدیک صفر بالا می‌رود؛ جیوه با زاویهٔ تماس حدود ۱۴۰ درجه پایین می‌رود. مقادیر γ و ρ تقریبی‌اند و این شبیه‌سازی، اجرای آزمایش با جیوه را توصیه نمی‌کند.",fields:[["fluid","مایع","select","water"],["radius","شعاع لولهٔ مویین","range",1,1,6,1,"mm"]]}
 };
 var defaults={
@@ -310,9 +310,9 @@ r=svg('<path d="M100 210 V170 H250 V210 H370 V170 H520 V210" fill="#b9dce7" fill
 read=box("نیروی پیستون بزرگ F₂",fmt(f2,1)+" N")+box("نسبت نیروها F₂/F₁",fmt(a2/a1,2))+box("جابجایی پیستون بزرگ x₂",fmt(x2,1)+" cm");
 }
 if(current==="buoyancy"){
-var rf=+s.rhoFluid,ro=+s.rhoObj,V=+s.volume/1000,frac=+s.fraction/100,g4=+s.g,fb=rf*g4*V*frac,w=ro*g4*V,net=fb-w,top=235-frac*125;
+var rf=+s.rhoFluid,ro=+s.rhoObj,V=+s.volume/1000,frac=+s.fraction/100,g4=+s.g,fb=rf*g4*V*frac,w=ro*g4*V,net=fb-w,equilibrium=ro<rf?ro/rf*100:(ro===rf?100:null),top=235-frac*125;
 r=svg('<path d="M140 55 V250 H480 V55" fill="none" stroke="#56758a" stroke-width="5"/><rect x="145" y="135" width="330" height="110" fill="#76c5de" opacity=".42"/><path d="M145 135 Q300 130 475 135" stroke="#278eae" stroke-width="3" fill="none"/><rect x="272" y="'+top+'" width="76" height="'+(235-top)+'" fill="#e3b65d" stroke="#9e7128" stroke-width="3" rx="6"/><path d="M310 '+(top-38)+' V'+(top-6)+' M300 '+(top-18)+' L310 '+(top-3)+' L320 '+(top-18)+'" stroke="#247ba0" stroke-width="4" fill="none"/><path d="M310 '+(top+20)+' V'+(top+65)+' M300 '+(top+53)+' L310 '+(top+68)+' L320 '+(top+53)+'" stroke="#bd5147" stroke-width="4" fill="none"/><text x="340" y="'+(top-22)+'" font-size="14" fill="#176b91">Fᵦ</text><text x="340" y="'+(top+50)+'" font-size="14" fill="#a43c36">W</text><text x="310" y="287" text-anchor="middle" font-size="13" fill="#526f84">حجم فرورفته: '+fmt(frac*100,0)+'٪</text>');
-read=box("نیروی شناوری Fᵦ",fmt(fb,2)+" N")+box("وزن جسم W",fmt(w,2)+" N")+box("Fᵦ − W",fmt(net,2)+" N");
+read=box("نیروی شناوری Fᵦ",fmt(fb,2)+" N")+box("وزن جسم W",fmt(w,2)+" N")+box("نیروی خالص رو به بالا",fmt(net,2)+" N")+box("درصد تعادل برای شناوری",equilibrium===null?"جسم در این شاره فرو می‌رود":fmt(equilibrium,1)+"٪");
 }
 if(current==="capillary"){
 var water=s.fluid==="water",rad=+s.radius,gcap=9.81,rhoCap=water?1000:13546,gamma=water?0.0728:0.485,theta=water?0:140;
@@ -466,7 +466,7 @@ document.querySelectorAll("[data-formula]").forEach(function(b){b.addEventListen
   if(!pdfDoc)return;
   const page=await pdfDoc.getPage(pageNum),wrap=document.querySelector(".canvas-wrap"),base=page.getViewport({scale:1}),scale=Math.min((wrap.clientWidth-22)/base.width,1.5),vp=page.getViewport({scale}),dpr=Math.min(window.devicePixelRatio||1,2);
   pdfCanvas.width=Math.ceil(vp.width*dpr);pdfCanvas.height=Math.ceil(vp.height*dpr);pdfCanvas.style.width=vp.width+"px";pdfCanvas.style.height=vp.height+"px";
-  canvas.style.width=vp.width+"px";canvas.style.height=vp.height+"px";canvas.style.minHeight="0";canvas.style.background="transparent";
+  canvas.style.width=vp.width+"px";canvas.style.height=vp.height+"px";canvas.style.minHeight="0";canvas.style.margin="0 auto";canvas.style.background="transparent";
   wrap.style.height=Math.max(680,vp.height)+"px";wrap.style.minHeight="0";
   await page.render({canvasContext:pdfCanvas.getContext("2d"),viewport:vp,transform:[dpr,0,0,dpr,0,0]}).promise;
   objects=marks[pageNum]||[];setup();info.textContent="صفحهٔ "+pageNum+" از "+pdfDoc.numPages+" · "+fileName;
@@ -482,7 +482,7 @@ document.querySelectorAll("[data-formula]").forEach(function(b){b.addEventListen
  if(fileInput)fileInput.addEventListener("change",e=>openFile(e.target.files&&e.target.files[0]));
  if(prev)prev.addEventListener("click",async()=>{if(!pdfDoc||pageNum<=1)return;marks[pageNum]=objects.slice();pageNum--;await renderPage();});
  if(next)next.addEventListener("click",async()=>{if(!pdfDoc||pageNum>=pdfDoc.numPages)return;marks[pageNum]=objects.slice();pageNum++;await renderPage();});
- if(close)close.addEventListener("click",()=>{pdfDoc=null;marks={};fileName="";pdfCanvas.width=1;pdfCanvas.height=1;pdfCanvas.style.width="0";pdfCanvas.style.height="0";canvas.style.width="100%";canvas.style.height="100%";canvas.style.minHeight="680px";const wrap=document.querySelector(".canvas-wrap");wrap.style.height="";wrap.style.minHeight="680px";info.textContent="بدون PDF";prev.disabled=true;next.disabled=true;close.disabled=true;objects=[];setup();document.querySelector(".pdf-drop-hint").textContent="فایل PDF را اینجا رها کن";});
+ if(close)close.addEventListener("click",()=>{pdfDoc=null;marks={};fileName="";pdfCanvas.width=1;pdfCanvas.height=1;pdfCanvas.style.width="0";pdfCanvas.style.height="0";canvas.style.width="100%";canvas.style.height="100%";canvas.style.minHeight="680px";canvas.style.margin="";const wrap=document.querySelector(".canvas-wrap");wrap.style.height="";wrap.style.minHeight="680px";info.textContent="بدون PDF";prev.disabled=true;next.disabled=true;close.disabled=true;objects=[];setup();document.querySelector(".pdf-drop-hint").textContent="فایل PDF را اینجا رها کن";});
  if(drop){
   ["dragenter","dragover"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add("pdf-dragover");}));
   ["dragleave","drop"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove("pdf-dragover");}));
@@ -490,11 +490,15 @@ document.querySelectorAll("[data-formula]").forEach(function(b){b.addEventListen
  }
  window.addEventListener("resize",()=>{if(pdfDoc){clearTimeout(window.__pdfResize);window.__pdfResize=setTimeout(renderPage,250);}});
  const videoIds={
- hydro:["-Xb_J2OGxGI","فشار مایع با افزایش عمق","خروج آب از سوراخ‌های مختلف ظرف؛ نمایش واقعی فشار هیدروستاتیکی."],
+ hydro:["-Xb_J2OGxGI","فشار مایع با افزایش عمق","نمایش واقعی خروج آب از سوراخ‌های مختلف ظرف."],
+ solid:["UBxIZ4iIZIw","فشار در جامدها و سطح تماس","آزمایش فشار جامد و اثر سطح تماس."],
+ shapes:["gCOZ2h418IQ","ظروف پاسکال","نمایش دانشگاهی ظرف‌های پاسکال و فشار مایع."],
+ communicating:["CqE4GI9sEUQ","ظروف مرتبط و لوله‌های U","ویدئوی توضیحی همراه با مثال‌های ظروف مرتبط و مایعات نامخلوط؛ نه صرفاً اجرای آزمایش."],
  manometer:["PnJCMsXBhJ0","مانومتر U شکل","نمایش آزمایشگاهی اختلاف فشار با لولهٔ U شکل."],
  barometer:["PnJCMsXBhJ0","بارومتر توریچلی","بخش بارومتر و لوله‌های فشارسنج در ویدئوی آزمایشگاهی."],
- capillary:["KZkQrtZ4Xvc","بالاروی مویین آب","نمایش واقعی بالا رفتن آب در لولهٔ شیشه‌ای باریک."],
- buoyancy:["wChr0hCga5g","اصل ارشمیدس · ویدئوی مفهومی","ویدئوی توضیحی است، نه فیلم اجرای آزمایش." ]};
+ pascal:["AtQ1oh09Uyo","اصل پاسکال و بالابر هیدرولیکی","نمایش و توضیح عملکرد بالابر هیدرولیکی."],
+ buoyancy:["1IS9eO6ACb4","اصل ارشمیدس و شناوری","چند نمایش و آزمایش واقعی در آزمایشگاه خانگی؛ شامل نیروی شناوری."],
+ capillary:["KZkQrtZ4Xvc","بالاروی مویین آب","نمایش واقعی بالا رفتن آب در لولهٔ شیشه‌ای باریک."]};
  const searches={
  solid:"solid pressure force divided by area physics demonstration block",
  shapes:"pressure in liquids same depth different shaped vessels physics experiment",
