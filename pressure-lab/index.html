@@ -245,7 +245,7 @@ body{background:radial-gradient(ellipse at 50% -10%,#25313c,#080b10 65%)!importa
  </section>
 </div>
 <div class="tools" id="tools">
-<button class="tool active" data-tool="pen"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.25V21h3.75L19.81 7.94l-3.75-3.75L3 17.25Z"/><path d="m14.06 6.19 3.75 3.75"/></svg> قلم</button><button class="tool" data-tool="eraser">پاک‌کن</button><button class="tool" data-tool="line">خط</button><button class="tool" data-tool="arrow">پیکان</button><button class="tool" data-tool="rect">مستطیل</button><button class="tool" data-tool="square">مربع</button><button class="tool" data-tool="triangle">مثلث</button><button class="tool" data-tool="cube">مکعب</button><button class="tool" data-tool="ruler">خط‌کش</button><button class="tool" data-tool="text">نوشتن متن</button>
+<button class="tool active" data-tool="pen"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.25V21h3.75L19.81 7.94l-3.75-3.75L3 17.25Z"/><path d="m14.06 6.19 3.75 3.75"/></svg> قلم</button><button class="tool" data-tool="eraser">پاک‌کن</button><button class="tool" data-tool="highlight">هایلایتر</button><button class="tool" data-tool="line">خط</button><button class="tool" data-tool="arrow">پیکان</button><button class="tool" data-tool="rect">مستطیل</button><button class="tool" data-tool="square">مربع</button><button class="tool" data-tool="triangle">مثلث</button><button class="tool" data-tool="cube">مکعب</button><button class="tool" data-tool="ruler">خط‌کش</button><button class="tool" data-tool="text">نوشتن متن</button>
 </div>
 <div class="options"><label>رنگ قلم</label><input id="ink" type="color" value="#f5f2d8"><label>ضخامت</label><input id="width" type="range" min="1" max="12" value="3"><span id="toolInfo" style="font-size:10px;color:#72869a">قلم آزاد: با ماوس یا قلم لمسی بنویسید.</span></div>
 <div class="pdf-toolbar"><label class="pdf-pick">افزودن PDF به تخته <input id="pdfFile" type="file" accept="application/pdf,.pdf"></label><button id="pdfPrev" type="button" disabled>صفحه قبل</button><span id="pdfPageInfo">بدون PDF</span><button id="pdfNext" type="button" disabled>صفحه بعد</button><button id="pdfClose" type="button" disabled>بستن PDF</button><small>PDF فقط در مرورگر خودت باز می‌شود و به سرور ارسال نمی‌شود. سقف حجم: ۲۰ مگابایت.</small></div>
@@ -374,21 +374,21 @@ var canvas=$("board"),ctx=canvas.getContext("2d"),objects=[],tool="pen",draft=nu
 function dims(){var r=canvas.getBoundingClientRect();return {w:r.width,h:r.height};}
 function setup(){var r=canvas.getBoundingClientRect(),d=window.devicePixelRatio||1;canvas.width=Math.max(1,Math.floor(r.width*d));canvas.height=Math.max(1,Math.floor(r.height*d));ctx.setTransform(d,0,0,d,0,0);redraw();}
 function point(e){var r=canvas.getBoundingClientRect();return {x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height};}
-function paint(o){var z=dims(),p=o.points||[],c=o.tool==="eraser"?"#174b3b":o.color||"#f5f2d8";ctx.save();ctx.strokeStyle=c;ctx.fillStyle=c;ctx.lineWidth=(o.width||3)*(o.tool==="eraser"?4:1);ctx.lineCap="round";ctx.lineJoin="round";var X=function(v){return v.x*z.w;},Y=function(v){return v.y*z.h;};
-if(o.tool==="pen"||o.tool==="eraser"){if(p.length){ctx.beginPath();ctx.moveTo(X(p[0]),Y(p[0]));for(var i=1;i<p.length;i++)ctx.lineTo(X(p[i]),Y(p[i]));ctx.stroke();}}
+function paint(o){var z=dims(),p=o.points||[],hl=o.tool==="highlight",er=o.tool==="eraser";ctx.save();ctx.globalCompositeOperation=er?"destination-out":"source-over";ctx.globalAlpha=hl?.34:1;ctx.strokeStyle=o.color||"#f5f2d8";ctx.fillStyle=o.color||"#f5f2d8";ctx.lineWidth=(o.width||3)*(er?15:hl?8:1);ctx.lineCap="round";ctx.lineJoin="round";var X=v=>v.x*z.w,Y=v=>v.y*z.h;
+if(o.tool==="pen"||hl||er){if(p.length){ctx.beginPath();ctx.moveTo(X(p[0]),Y(p[0]));for(var i=1;i<p.length;i++)ctx.lineTo(X(p[i]),Y(p[i]));ctx.stroke();}}
 else if(o.tool==="text"){ctx.font="20px Tahoma";ctx.direction="rtl";ctx.textAlign="right";ctx.fillText(o.text||"",X(o.start),Y(o.start));}
 else if(o.start&&o.end){var a=o.start,b=o.end,dx=X(b)-X(a),dy=Y(b)-Y(a);ctx.beginPath();
-if(o.tool==="line"||o.tool==="ruler"||o.tool==="arrow"){ctx.moveTo(X(a),Y(a));ctx.lineTo(X(b),Y(b));ctx.stroke();if(o.tool==="arrow"){var ang=Math.atan2(dy,dx),len=13;ctx.beginPath();ctx.moveTo(X(b),Y(b));ctx.lineTo(X(b)-len*Math.cos(ang-.5),Y(b)-len*Math.sin(ang-.5));ctx.moveTo(X(b),Y(b));ctx.lineTo(X(b)-len*Math.cos(ang+.5),Y(b)-len*Math.sin(ang+.5));ctx.stroke();}if(o.tool==="ruler"){var ln=Math.hypot(dx,dy),an=Math.atan2(dy,dx);ctx.beginPath();for(var t=0;t<=ln;t+=12){var xx=X(a)+Math.cos(an)*t,yy=Y(a)+Math.sin(an)*t,sz=(Math.round(t/12)%5===0)?9:5;ctx.moveTo(xx-Math.sin(an)*sz,yy+Math.cos(an)*sz);ctx.lineTo(xx+Math.sin(an)*sz,yy-Math.cos(an)*sz);}ctx.stroke();}}
+if(o.tool==="line"||o.tool==="ruler"||o.tool==="arrow"){ctx.moveTo(X(a),Y(a));ctx.lineTo(X(b),Y(b));ctx.stroke();if(o.tool==="arrow"){var an=Math.atan2(dy,dx),ln=13;ctx.beginPath();ctx.moveTo(X(b),Y(b));ctx.lineTo(X(b)-ln*Math.cos(an-.5),Y(b)-ln*Math.sin(an-.5));ctx.moveTo(X(b),Y(b));ctx.lineTo(X(b)-ln*Math.cos(an+.5),Y(b)-ln*Math.sin(an+.5));ctx.stroke();}if(o.tool==="ruler"){var l=Math.hypot(dx,dy),ang=Math.atan2(dy,dx);ctx.beginPath();for(var t=0;t<=l;t+=12){var xx=X(a)+Math.cos(ang)*t,yy=Y(a)+Math.sin(ang)*t,sz=(Math.round(t/12)%5===0)?9:5;ctx.moveTo(xx-Math.sin(ang)*sz,yy+Math.cos(ang)*sz);ctx.lineTo(xx+Math.sin(ang)*sz,yy-Math.cos(ang)*sz);}ctx.stroke();}}
 else if(o.tool==="rect"||o.tool==="square"){var sw=dx,sh=dy;if(o.tool==="square"){var n=Math.max(Math.abs(dx),Math.abs(dy));sw=Math.sign(dx||1)*n;sh=Math.sign(dy||1)*n;}ctx.strokeRect(X(a),Y(a),sw,sh);}
 else if(o.tool==="triangle"){ctx.moveTo(X(a),Y(b));ctx.lineTo(X(b),Y(b));ctx.lineTo((X(a)+X(b))/2,Y(a));ctx.closePath();ctx.stroke();}
 else if(o.tool==="cube"){var x=X(a),y=Y(a),ox=dx*.28,oy=-dy*.22;ctx.moveTo(x,y);ctx.lineTo(x+dx,y);ctx.lineTo(x+dx,y+dy);ctx.lineTo(x,y+dy);ctx.closePath();ctx.moveTo(x,y);ctx.lineTo(x+ox,y+oy);ctx.lineTo(x+dx+ox,y+oy);ctx.lineTo(x+dx,y);ctx.moveTo(x+dx,y);ctx.lineTo(x+dx+ox,y+oy);ctx.lineTo(x+dx+ox,y+dy+oy);ctx.lineTo(x+dx,y+dy);ctx.moveTo(x+dx+ox,y+dy+oy);ctx.lineTo(x+ox,y+dy+oy);ctx.lineTo(x,y+dy);ctx.stroke();}}
 ctx.restore();}
 function redraw(){var z=dims();ctx.clearRect(0,0,z.w,z.h);objects.forEach(paint);if(draft)paint(draft);}
-canvas.addEventListener("pointerdown",function(e){e.preventDefault();canvas.setPointerCapture(e.pointerId);var p=point(e),c=$("ink").value,w=+$("width").value;if(tool==="text"){var t=$("boardText").value.trim();if(t){objects.push({tool:"text",start:p,text:t,color:c,width:w});redraw();}return;}if(tool==="pen"||tool==="eraser")draft={tool:tool,points:[p],color:c,width:w};else draft={tool:tool,start:p,end:p,color:c,width:w};redraw();});
+canvas.addEventListener("pointerdown",function(e){e.preventDefault();canvas.setPointerCapture(e.pointerId);var p=point(e),c=tool==="highlight"?"#ffe45a":$("ink").value,w=tool==="highlight"?6:+$("width").value;if(tool==="text"){var t=$("boardText").value.trim();if(t){objects.push({tool:"text",start:p,text:t,color:c,width:w});redraw();}return;}if(tool==="pen"||tool==="highlight"||tool==="eraser")draft={tool:tool,points:[p],color:c,width:w};else draft={tool:tool,start:p,end:p,color:c,width:w};redraw();});
 canvas.addEventListener("pointermove",function(e){if(!draft)return;e.preventDefault();var p=point(e);if(draft.points)draft.points.push(p);else draft.end=p;redraw();});
 function endDraw(){if(draft){objects.push(draft);draft=null;redraw();}}
 canvas.addEventListener("pointerup",endDraw);canvas.addEventListener("pointercancel",endDraw);canvas.addEventListener("lostpointercapture",endDraw);
-document.querySelectorAll("[data-tool]").forEach(function(b){b.addEventListener("click",function(){tool=b.dataset.tool;document.querySelectorAll("[data-tool]").forEach(function(x){x.classList.toggle("active",x===b);});$("toolInfo").textContent=tool==="pen"?"قلم آزاد: با ماوس یا قلم لمسی بنویسید.":tool==="eraser"?"پاک‌کن را روی خطوط بکشید.":tool==="text"?"متن را در کادر پایین بنویسید و روی تخته کلیک کنید.":"از نقطهٔ شروع تا انتهای شکل بکشید.";});});
+document.querySelectorAll("[data-tool]").forEach(function(b){b.addEventListener("click",function(){tool=b.dataset.tool;document.querySelectorAll("[data-tool]").forEach(function(x){x.classList.toggle("active",x===b);});$("toolInfo").textContent=tool==="pen"?"قلم آزاد: با ماوس یا قلم لمسی بنویسید.":tool==="eraser"?"پاک‌کن را روی خطوط بکشید.":tool==="highlight"?"هایلایتر نیمه‌شفاف برای PDF و تخته.":tool==="text"?"متن را در کادر پایین بنویسید و روی تخته کلیک کنید.":"از نقطهٔ شروع تا انتهای شکل بکشید.";});});
 $("undo").onclick=function(){objects.pop();redraw();};$("clear").onclick=function(){if(confirm("تمام نوشته‌ها و شکل‌های تخته پاک شوند؟")){objects=[];redraw();}};
 $("save").onclick=function(){var a=document.createElement("a");a.download="physics-lab-board.png";a.href=canvas.toDataURL("image/png");a.click();};
 document.querySelectorAll("[data-formula]").forEach(function(b){b.addEventListener("click",function(){var pos=.17+(objects.length%6)*.1;objects.push({tool:"text",start:{x:.5,y:pos},text:b.dataset.formula,color:"#f5f2d8",width:3});redraw();});});
@@ -493,7 +493,7 @@ document.querySelectorAll("[data-formula]").forEach(function(b){b.addEventListen
 (function(){
  const fileInput=document.getElementById("pdfFile"),pdfCanvas=document.getElementById("pdfCanvas"),drop=document.getElementById("pdfDrop");
  const prev=document.getElementById("pdfPrev"),next=document.getElementById("pdfNext"),close=document.getElementById("pdfClose"),info=document.getElementById("pdfPageInfo");
- let pdfDoc=null,pageNum=1,loading=null,marks={},fileName="";
+ let pdfDoc=null,pageNum=1,loading=null,marks={},fileName="",pdfZoom=1;
  const maxBytes=20*1024*1024;
  function library(){
   if(window.pdfjsLib)return Promise.resolve(window.pdfjsLib);
@@ -506,13 +506,15 @@ document.querySelectorAll("[data-formula]").forEach(function(b){b.addEventListen
  }
  async function renderPage(){
   if(!pdfDoc)return;
-  const page=await pdfDoc.getPage(pageNum),wrap=document.querySelector(".canvas-wrap"),base=page.getViewport({scale:1}),scale=Math.min((wrap.clientWidth-22)/base.width,1.5),vp=page.getViewport({scale}),dpr=Math.min(window.devicePixelRatio||1,2);
-  pdfCanvas.width=Math.ceil(vp.width*dpr);pdfCanvas.height=Math.ceil(vp.height*dpr);pdfCanvas.style.width=vp.width+"px";pdfCanvas.style.height=vp.height+"px";
-  canvas.style.width=vp.width+"px";canvas.style.height=vp.height+"px";canvas.style.minHeight="0";canvas.style.margin="0 auto";canvas.style.background="transparent";
+  const page=await pdfDoc.getPage(pageNum),wrap=document.querySelector(".canvas-wrap"),base=page.getViewport({scale:1}),fitScale=Math.min((wrap.clientWidth-22)/base.width,1.35),scale=Math.min(2.4,Math.max(.55,fitScale*pdfZoom)),vp=page.getViewport({scale}),dpr=Math.min(window.devicePixelRatio||1,2);
+  pdfCanvas.width=Math.ceil(vp.width*dpr);pdfCanvas.height=Math.ceil(vp.height*dpr);pdfCanvas.style.width=vp.width+"px";pdfCanvas.style.height=vp.height+"px";pdfCanvas.style.left="0";pdfCanvas.style.transform="none";
+  canvas.style.width=vp.width+"px";canvas.style.height=vp.height+"px";canvas.style.minHeight="0";canvas.style.margin="0";canvas.style.background="transparent";
   wrap.style.height=Math.max(680,vp.height)+"px";wrap.style.minHeight="0";
   await page.render({canvasContext:pdfCanvas.getContext("2d"),viewport:vp,transform:[dpr,0,0,dpr,0,0]}).promise;
   objects=marks[pageNum]||[];setup();info.textContent="صفحهٔ "+pageNum+" از "+pdfDoc.numPages+" · "+fileName;
+  $("pdfZoomLabel").textContent=Math.round(pdfZoom*100)+"%";
   prev.disabled=pageNum<=1;next.disabled=pageNum>=pdfDoc.numPages;close.disabled=false;
+  $("pdfZoomOut").disabled=pdfZoom<=.55;$("pdfZoomIn").disabled=pdfZoom>=2.4;$("pdfZoomFit").disabled=false;
  }
  async function openFile(file){
   if(!file)return;
@@ -524,7 +526,11 @@ document.querySelectorAll("[data-formula]").forEach(function(b){b.addEventListen
  if(fileInput)fileInput.addEventListener("change",e=>openFile(e.target.files&&e.target.files[0]));
  if(prev)prev.addEventListener("click",async()=>{if(!pdfDoc||pageNum<=1)return;marks[pageNum]=objects.slice();pageNum--;await renderPage();});
  if(next)next.addEventListener("click",async()=>{if(!pdfDoc||pageNum>=pdfDoc.numPages)return;marks[pageNum]=objects.slice();pageNum++;await renderPage();});
- if(close)close.addEventListener("click",()=>{pdfDoc=null;marks={};fileName="";pdfCanvas.width=1;pdfCanvas.height=1;pdfCanvas.style.width="0";pdfCanvas.style.height="0";canvas.style.width="100%";canvas.style.height="100%";canvas.style.minHeight="680px";canvas.style.margin="";const wrap=document.querySelector(".canvas-wrap");wrap.style.height="";wrap.style.minHeight="680px";info.textContent="بدون PDF";prev.disabled=true;next.disabled=true;close.disabled=true;objects=[];setup();document.querySelector(".pdf-drop-hint").textContent="فایل PDF را اینجا رها کن";});
+ const zoomIn=$("pdfZoomIn"),zoomOut=$("pdfZoomOut"),zoomFit=$("pdfZoomFit");
+ zoomIn.addEventListener("click",async()=>{if(!pdfDoc)return;pdfZoom=Math.min(2.4,Math.round((pdfZoom+.15)*100)/100);await renderPage();});
+ zoomOut.addEventListener("click",async()=>{if(!pdfDoc)return;pdfZoom=Math.max(.55,Math.round((pdfZoom-.15)*100)/100);await renderPage();});
+ zoomFit.addEventListener("click",async()=>{if(!pdfDoc)return;pdfZoom=1;await renderPage();});
+ if(close)close.addEventListener("click",()=>{pdfDoc=null;marks={};fileName="";pdfZoom=1;pdfCanvas.width=1;pdfCanvas.height=1;pdfCanvas.style.width="0";pdfCanvas.style.height="0";canvas.style.width="100%";canvas.style.height="100%";canvas.style.minHeight="680px";canvas.style.margin="";const wrap=document.querySelector(".canvas-wrap");wrap.style.height="";wrap.style.minHeight="680px";info.textContent="بدون PDF";prev.disabled=true;next.disabled=true;close.disabled=true;zoomIn.disabled=true;zoomOut.disabled=true;zoomFit.disabled=true;$("pdfZoomLabel").textContent="100%";objects=[];setup();document.querySelector(".pdf-drop-hint").textContent="فایل PDF را اینجا رها کن";});
  if(drop){
   ["dragenter","dragover"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add("pdf-dragover");}));
   ["dragleave","drop"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove("pdf-dragover");}));
