@@ -87,9 +87,64 @@ button{border:1px solid #bfd0dc;background:#fff;color:#29445e;border-radius:9px;
 @media(max-width:980px){.main{grid-template-columns:1fr!important}.visual{min-height:300px}.visual svg{max-height:460px}}
 @media(max-width:540px){.visual{min-height:260px;padding:8px 6px 4px}.visual svg{max-height:380px}.teacher-assistant-row{left:7px!important;bottom:8px!important;width:78px!important}.einstein-wrap,.einstein-button,.calculator-shortcut{width:74px!important}.einstein-avatar{width:49px!important;height:56px!important}.einstein-caption{font-size:8px!important}.calculator-panel{left:7px!important;bottom:96px!important;width:min(270px,calc(100vw - 14px))!important}}
 
+</style><style>
+/* GOLD EDITION */
+body{background:radial-gradient(ellipse at 50% -10%,#25313c,#080b10 65%)!important;color:#f5ecd8!important}
+.gold-header{background:linear-gradient(130deg,#090b10,#17202a 56%,#15100a)!important;border-bottom:2px solid #d5ad5d!important;box-shadow:0 12px 35px #0009}
+.gold-header:before,.gold-header:after{display:none!important}.gold-header h1{font-family:Georgia,Tahoma,serif;color:#f4d58c!important;text-shadow:0 0 12px #c38a37,0 0 28px #d4a84e55}
+.gold-header .presenter-name{color:#fff0bd!important;text-shadow:0 0 10px #d9b05e}.gold-header .teacher-name{color:#f3d796!important;background:#d7ad5c12;border-color:#d7ad5c}
+.header-math{font:700 12px Georgia;color:#d4ad61;opacity:.5;letter-spacing:4px;margin-bottom:10px}
+.motto-line{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:11px 0;color:#ead8ae;font-size:12px}.motto-line b{font:700 10px Georgia;letter-spacing:2px;color:#c9ab71}
+.header-bottom{display:flex;align-items:center;justify-content:center;gap:25px;flex-wrap:wrap}
+.atomic-clock{position:relative;width:132px;height:58px;display:grid;place-items:center;color:#fff0b8;font:700 14px Consolas,monospace;text-shadow:0 0 8px #f2c56c}
+.atomic-clock i{position:absolute;width:72px;height:28px;border:1px solid #d5a94e90;border-radius:50%;animation:orb 7s linear infinite}.atomic-clock i:nth-child(2){transform:rotate(60deg);animation-duration:9s}.atomic-clock i:nth-child(3){transform:rotate(120deg);animation-duration:11s}.atomic-clock span{position:absolute;font:700 9px Georgia;color:#18130b;background:#e8c36c;border-radius:50%;padding:4px}.atomic-clock strong{position:relative;background:#111720dc;padding:4px;border-radius:16px}
+@keyframes orb{to{rotate:360deg}}
+.frame{background:linear-gradient(145deg,#14191f,#090d12)!important;border:2px solid #b98d45!important;box-shadow:0 0 0 4px #241b10,0 12px 45px #000b!important}
+.symbols{color:#d5b66e!important}.notice{background:#211c12!important;color:#e8d5a8!important;border-color:#8e6d35!important}
+.main{grid-template-columns:minmax(0,1.08fr) minmax(0,1.24fr) minmax(240px,.72fr)!important;gap:14px!important;align-items:stretch!important}
+.panel,.assistant-sidebar{background:linear-gradient(150deg,#171e26,#0d1218)!important;border:1px solid #806232!important;box-shadow:0 7px 25px #0008,inset 0 0 0 1px #e1be6a17!important;color:#f1e7d0!important;min-width:0}
+.panel .ph,.assistant-sidebar .ph{background:linear-gradient(100deg,#25251f,#151a20)!important;border-bottom:1px solid #806232!important;color:#f1d38f!important}
+.panel .ph h2,.assistant-sidebar .ph h2{color:#f1d38f!important}.tag{background:#302717!important;color:#f0d496!important;border-color:#8e6c36!important}
+.nav button{background:#171f28!important;color:#eaddc1!important;border-color:#806536!important}.nav button.active{background:linear-gradient(100deg,#9c6f2e,#dfbd70)!important;color:#17120b!important;border-color:#f1d08c!important}
+.field label,.rangeval{color:#dbc58e!important}.field select{background:#111821!important;color:#f6e8c7!important;border-color:#8a6c38!important}.field input[type=range]{accent-color:#d8aa55!important}
+.visual svg{background:linear-gradient(#121a22,#1a242e)!important;border-color:#8d784e!important}
+.readout{background:#1b232b!important;border-color:#6d5732!important}.readout span{color:#c7b995!important}.readout strong{color:#f1d18a!important}
+.explain{background:#1c252b!important;color:#e0d7c3!important;border-right-color:#d4ad61!important}
+.board{background:#111a19!important;border:8px solid #7d5a30!important}.board .ph{background:linear-gradient(100deg,#10251d,#1d3428)!important}
+.tools,.options,.board-bottom,.formula-strip{background:#17201f!important;border-color:#79603a!important}.tool,.board-bottom button,.formula{background:#1a2429!important;color:#f0e2c5!important;border-color:#8d7141!important}.tool.active{background:#ba8b43!important;color:#15120d!important}
+.options label,.options span{color:#ddcda8!important}.board-bottom input{background:#0d1419!important;color:#f6e9ca!important;border-color:#8a6c38!important}
+.board-hero{display:flex;gap:12px;align-items:center;padding:11px;background:#121b1d;border-bottom:1px solid #806232}.board-hero img{width:104px;height:78px;object-fit:cover;border:2px solid #bd9551;border-radius:7px}.board-hero b,.curie-card b{display:block;color:#f1d38f;font:700 11px Georgia;letter-spacing:1px}.board-hero small,.curie-card small{display:block;color:#d5c8a9;font-size:10px;margin:6px 0}.board-hero a,.curie-card a{color:#d6b66e;font-size:10px}
+.curie-card{display:flex;gap:12px;align-items:center;margin:10px 13px;padding:9px;border:1px solid #816438;border-radius:10px;background:#151c21}.curie-card img{width:65px;height:78px;object-fit:cover;border-radius:6px;border:1px solid #c59b50}
+.assistant-sidebar{display:block!important;align-self:stretch!important;overflow:hidden!important;position:relative!important}.teacher-assistant-row{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;width:auto!important;margin:0!important;padding:12px!important;background:#111a19!important}
+.einstein-button{width:100%!important;min-height:110px!important}.einstein-avatar{width:75px!important;height:82px!important}.calculator-panel{position:static!important;width:100%!important}
+.ton-image{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#090a0d}.cosmos-copy{padding:12px;color:#e6d9bd;font-size:11px;line-height:1.9}.cosmos-copy>b{font:900 23px Georgia;color:#f4d28a;letter-spacing:3px}.cosmos-copy p{margin:7px 0}.cosmos-copy small{color:#d0b782}.gold-action{display:block;width:100%;margin:12px 0;background:linear-gradient(110deg,#8b5a21,#dfbd71)!important;color:#17110a!important;border:1px solid #f4d48e!important;font-weight:800}.ton-video-slot iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:8px}
+.space-live{margin-top:13px;padding:10px;border:1px solid #6f5a37;border-radius:9px;background:#121920}.space-live b{color:#e6c67d;font-size:11px}.space-live p{font-size:10px;color:#c8bea8;margin:5px 0}.space-live a,.cosmos-copy>a{color:#f1d08a;display:inline-block;margin:7px 0}.cosmos-formula{margin:0 12px 13px;padding:9px;border:1px dashed #8a6939;border-radius:8px;text-align:center;color:#ebd08a;font:italic 14px Georgia;direction:ltr}
+.help{background:#171e23!important;color:#d7c7a6!important;border-color:#8c7043!important}.footer{color:#9e937a!important}
+#physicsIntro{position:fixed;inset:0;z-index:99999;background:radial-gradient(circle at 50% 45%,#202c34,#06080d 70%);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:9px;padding:18px;transition:opacity .8s,visibility .8s}
+#physicsIntro.intro-out{opacity:0;visibility:hidden;pointer-events:none}.intro-title{font:900 clamp(32px,6vw,65px) Georgia,Tahoma;color:#f1d18a;text-shadow:0 0 8px #e2b251,0 0 28px #b2792b;text-align:center}.intro-sub{font:700 10px Georgia;color:#d9bd7d;letter-spacing:3px}.newton-scene{width:min(640px,94vw);max-height:42vh;filter:drop-shadow(0 13px 20px #0009)}
+.apple{transform:translate(75px,42px);animation:applefall 7s ease-in forwards}.newton-person{transform-origin:350px 170px;animation:newtonup 7s ease-in-out forwards}
+@keyframes applefall{0%,25%{transform:translate(75px,42px)}42%{transform:translate(75px,157px)}48%{transform:translate(75px,147px)}55%{transform:translate(75px,180px)}100%{transform:translate(75px,240px)}}
+@keyframes newtonup{0%,48%{transform:translateY(0)}58%{transform:translateY(-13px) rotate(-2deg)}72%,100%{transform:translateY(-9px)}}
+.intro-caption{color:#e6d6b2;font-size:13px}#introSkip{background:#201a10;color:#e8cb85;border:1px solid #b28a44;border-radius:20px;padding:8px 18px;font:12px Tahoma}.intro-count{position:absolute;bottom:18px;color:#9e936f;font:10px Consolas;letter-spacing:2px}.intro-count span{color:#f3d28b}
+@media(max-width:1250px){.main{grid-template-columns:1fr 1fr!important}.cosmos-panel{grid-column:1/-1}.cosmos-copy{display:grid;grid-template-columns:1fr 1fr}.cosmos-copy>*{min-width:0}}
+@media(max-width:780px){.main{grid-template-columns:1fr!important}.cosmos-panel{grid-column:auto}.cosmos-copy{display:block}.header-bottom{gap:9px}}
+@media(prefers-reduced-motion:reduce){.apple,.newton-person,.atomic-clock i{animation:none!important}}
 </style></head>
 <body>
-<header><h1>آزمایشگاه فصل دوم فیزیک دهم</h1><div class="byline"><span>ارائه شده توسط <strong class="presenter-name">بهراد کاظم اصلانی</strong> <span> | دانش‌آموز رشتهٔ ریاضی</span></span><span class="teacher-name">مدرس: استاد متین طهرانی</span></div><div class="english">PHYSICS LABORATORY · GRADE 10 · CHAPTER 02 — FLUID PRESSURE</div></header>
+<div id="physicsIntro">
+<div class="intro-title">فیزیک دهم ریاضی</div><div class="intro-sub">A JOURNEY THROUGH THE LAWS OF NATURE</div>
+<svg class="newton-scene" viewBox="0 0 640 290" aria-label="نیوتن و افتادن سیب">
+<rect width="640" height="290" rx="22" fill="#121d28" stroke="#b88c45" stroke-width="2"/>
+<path d="M75 250 Q95 120 70 40 M75 140 Q140 90 170 48 M75 160 Q25 100 8 88" stroke="#76502d" stroke-width="15" fill="none" stroke-linecap="round"/>
+<g fill="#315744"><circle cx="55" cy="72" r="52"/><circle cx="121" cy="62" r="60"/><circle cx="20" cy="125" r="40"/></g>
+<g class="newton-person"><path d="M250 245 Q260 190 320 190 L370 190 Q410 210 415 245Z" fill="#ddd4bd" stroke="#b58c4c" stroke-width="3"/><path d="M302 157 Q292 105 330 92 Q376 84 385 133 L374 180 Q355 205 326 185Z" fill="#d5aa86" stroke="#775239" stroke-width="2"/><path d="M301 123 Q290 89 324 72 Q365 55 390 99 L380 126 L366 108 L345 114 L331 105 L313 130Z" fill="#e9e6db" stroke="#aab1b0" stroke-width="3"/><path d="M319 142 Q329 136 338 143 M356 143 Q366 136 376 143" stroke="#302820" stroke-width="3" fill="none"/><path d="M340 151 L337 161 L345 164" stroke="#91684e" fill="none" stroke-width="2"/><path d="M326 177 Q348 189 369 176" stroke="#fff1df" stroke-width="4" fill="none"/></g>
+<g class="apple"><path d="M0 -8 Q-14 -22 -23 -6 Q-30 15 -7 25 Q11 31 23 10 Q28 -9 12 -14 Q4 -18 0 -8Z" fill="#bd3330" stroke="#e8b85e" stroke-width="2"/><path d="M2 -13 Q2 -25 12 -29" stroke="#9e6b35" stroke-width="4" fill="none"/></g>
+<text x="505" y="70" fill="#f3d48b" text-anchor="middle" font-size="16">GRAVITY</text><text x="505" y="98" fill="#e9e4d7" text-anchor="middle" font-size="13">F = Gm₁m₂/r²</text>
+<path d="M0 255 H640" stroke="#c49b52" stroke-opacity=".5"/></svg>
+<div class="intro-caption">از یک پرسش ساده، تا رازهای کیهان…</div><button id="introSkip">ورود سریع</button><div class="intro-count">INITIALIZING PHYSICS LAB · <span id="introPercent">00%</span></div></div><header class="gold-header"><div class="header-math">ρ · ΔP · F/A · π · g · h · ΣF · P=ρgh · ∇ · Ω · E=mc²</div>
+<h1>آزمایشگاه تعاملی فیزیک دهم</h1><div class="byline"><span>ارائه و توسعهٔ آموزشی: <strong class="presenter-name">بهراد کاظم اصلانی</strong></span><span class="teacher-name">رشتهٔ ریاضی</span></div>
+<div class="motto-line"><b>UNDERSTAND THE LAWS. QUESTION THE UNIVERSE.</b><span>قوانین را بفهم؛ جهان را به پرسش بکش.</span></div>
+<div class="header-bottom"><span class="english">PHYSICS LABORATORY · GRADE 10 · MATHEMATICS & PHYSICS</span><div class="atomic-clock"><i></i><i></i><i></i><span>Cs</span><strong id="atomicTime">--:--:--</strong></div></div></header>
 <div class="shell">
 <div class="notice"><b>حالت ارائهٔ استاد:</b> استاد صفحه را در مرورگر خودش اجرا می‌کند و با Screen Share به دانش‌آموزان نشان می‌دهد. اگر دانش‌آموزی لینک عمومی را جداگانه باز کند، فقط نسخهٔ مستقل خودش را می‌بیند و به صفحه یا کنترل استاد متصل نمی‌شود؛ چت و کنترل مشترک وجود ندارد.</div>
 <div class="frame"><div class="symbols">ρ　ΔP　F/A　π　g　h　ΣF　P=ρgh　V=Ah　Fᵦ</div>
@@ -97,8 +152,8 @@ button{border:1px solid #bfd0dc;background:#fff;color:#29445e;border-radius:9px;
 <button class="active" data-module="hydro">فشار هیدروستاتیکی</button><button data-module="solid">فشار جامدها</button><button data-module="shapes">ظرف‌های با شکل متفاوت</button><button data-module="communicating">ظروف مرتبط</button><button data-module="barometer">بارومتر توریچلی</button><button data-module="manometer">مانومتر U شکل</button><button data-module="pascal">اصل پاسکال و بالابر</button><button data-module="buoyancy">شناوری و ارشمیدس</button><button data-module="capillary">کشش سطحی و مویینگی</button>
 </nav>
 <div class="main">
-<section class="panel"><div class="ph"><h2 id="moduleTitle">آزمایش فشار هیدروستاتیکی</h2><span class="tag">آزمایش تعاملی</span></div><div class="controls" id="controls"></div><div class="visual" id="visual"></div><div class="readouts" id="readouts"></div><p class="explain" id="explain"></p></section>
-<section class="panel board"><div class="ph"><h2>تختهٔ هوشمند و محاسبات استاد</h2><span class="tag">قلم · شکل · فرمول</span></div>
+<section class="panel"><div class="ph"><h2 id="moduleTitle">آزمایش فشار هیدروستاتیکی</h2><span class="tag">آزمایش تعاملی</span></div><div class="controls" id="controls"></div><div class="visual" id="visual"></div><div class="readouts" id="readouts"></div><p class="explain" id="explain"></p><div class="curie-card"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Marie_Curie%2C_portrait%2C_1900.jpg/500px-Marie_Curie%2C_portrait%2C_1900.jpg" alt="ماری کوری، حدود ۱۹۰۰" loading="lazy"><div><b>MARIE CURIE · SCIENCE & DISCOVERY</b><small>بخش آزمایش‌ها · مشاهده، اندازه‌گیری، نتیجه‌گیری</small><a href="https://commons.wikimedia.org/wiki/File:Marie_Curie,_portrait,_1900.jpg" target="_blank" rel="noopener">منبع تصویر</a></div></div><div id="videoShelf" class="video-shelf"></div></section>
+<section class="panel board"><div class="ph"><h2>BOARD · تختهٔ محاسبات</h2><span class="tag">قلم · شکل · فرمول</span></div><div class="board-hero"><img src="https://huntington.org/sites/default/files/uploads/2016/03/einsteinwaves-1.jpg" alt="اینشتین در حال نوشتن روی تخته، حدود ۱۹۳۱" loading="lazy"><div><b>THINK LIKE A PHYSICIST</b><small>«مهم این است که دست از پرسیدن برنداریم.»</small><a href="https://huntington.org/verso/einsteins-still-making-waves" target="_blank" rel="noopener">منبع عکس تاریخی اینشتین</a></div></div>
 <div class="tools" id="tools">
 <button class="tool active" data-tool="pen"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.25V21h3.75L19.81 7.94l-3.75-3.75L3 17.25Z"/><path d="m14.06 6.19 3.75 3.75"/></svg> قلم</button><button class="tool" data-tool="eraser">پاک‌کن</button><button class="tool" data-tool="line">خط</button><button class="tool" data-tool="arrow">پیکان</button><button class="tool" data-tool="rect">مستطیل</button><button class="tool" data-tool="square">مربع</button><button class="tool" data-tool="triangle">مثلث</button><button class="tool" data-tool="cube">مکعب</button><button class="tool" data-tool="ruler">خط‌کش</button><button class="tool" data-tool="text">نوشتن متن</button>
 </div>
@@ -107,50 +162,13 @@ button{border:1px solid #bfd0dc;background:#fff;color:#29445e;border-radius:9px;
 <div class="board-bottom"><input id="boardText" type="text" placeholder="متن فارسی یا فرمول را بنویسید، سپس ابزار متن را روی تخته انتخاب کنید"><button id="undo">واگرد</button><button id="clear">پاک‌کردن تخته</button><button id="save">ذخیره تصویر تخته</button></div>
 <div class="formula-strip">
 <button class="formula" data-formula="P = F / A">P = F/A</button><button class="formula" data-formula="P = ρ g h">P = ρgh</button><button class="formula" data-formula="Ptotal = P0 + ρgh">Ptotal = P₀ + ρgh</button><button class="formula" data-formula="ΔP = ρ g Δh">ΔP = ρgΔh</button><button class="formula" data-formula="F1/A1 = F2/A2">F₁/A₁ = F₂/A₂</button><button class="formula" data-formula="FB = ρfluid g Vdisplaced">Fᵦ = ρgV</button>
-</div></section><aside class="assistant-sidebar"><div class="ph"><h2>دستیار کلاس و ماشین‌حساب</h2><span class="tag">ابزار استاد</span></div>
-<div class="teacher-assistant-row">
- <div class="einstein-wrap">
-  <button id="einsteinButton" class="einstein-button" type="button" aria-label="باز کردن ماشین‌حساب علمی با دستیار انیشتین">
-   <svg class="einstein-avatar" viewBox="0 0 132 150" role="img" aria-label="شخصیت کارتونی دانشمند با روپوش سفید و ماشین‌حساب">
-    <path d="M22 143 Q24 111 42 103 L90 103 Q109 113 112 143Z" fill="#f3f7f5" stroke="#90a5a1" stroke-width="2"/>
-    <path d="M53 106 L66 126 L80 106" fill="none" stroke="#63828a" stroke-width="3"/>
-    <path d="M59 113 L67 124 L75 113 L72 141 L62 141Z" fill="#5b7895"/>
-    <path d="M42 105 L22 136 L42 142 L54 119 M90 105 L110 136 L91 142 L79 119" fill="#fff" stroke="#9bb0b0" stroke-width="2"/>
-    <path d="M48 53 Q43 34 56 24 Q68 16 84 26 Q98 37 91 61 L88 88 Q80 104 66 103 Q49 98 45 80Z" fill="#f1c99f" stroke="#956c52" stroke-width="2"/>
-    <path d="M47 48 Q37 42 40 28 L31 22 L44 18 L39 8 L55 16 L59 5 L68 15 L80 5 L83 17 L99 10 L94 24 L106 30 L94 39 L91 51 L84 37 L72 34 L62 40 L55 54Z" fill="#f1f0e9" stroke="#aab5b4" stroke-width="2"/>
-    <path d="M52 62 Q58 58 63 62 M72 62 Q78 58 84 62" fill="none" stroke="#664c42" stroke-width="2.4" stroke-linecap="round"/>
-    <g class="einstein-eyes"><circle cx="58" cy="68" r="2.7" fill="#263c45"/><circle cx="79" cy="68" r="2.7" fill="#263c45"/></g>
-    <path d="M67 68 L64 78 L69 80" fill="none" stroke="#a87960" stroke-width="2" stroke-linecap="round"/>
-    <path d="M48 84 Q58 76 67 83 Q77 76 88 84 Q85 96 68 94 Q52 96 48 84Z" fill="#eee9dc" stroke="#9c9b8f" stroke-width="1.5"/>
-    <path d="M57 87 Q67 82 78 87" fill="none" stroke="#81786b" stroke-width="2"/>
-    <path d="M89 116 Q100 108 105 119 L110 128 L101 133 L91 126" fill="#f1c99f" stroke="#956c52" stroke-width="2"/>
-    <g transform="translate(88 102) rotate(-8 15 13)"><rect x="1" y="1" width="27" height="31" rx="4" fill="#29475b" stroke="#d7e6e8" stroke-width="1.5"/><rect x="5" y="5" width="19" height="7" rx="1.5" fill="#b9e8d5"/><g fill="#eaf2ef"><circle cx="8" cy="18" r="2"/><circle cx="15" cy="18" r="2"/><circle cx="22" cy="18" r="2"/><circle cx="8" cy="25" r="2"/><circle cx="15" cy="25" r="2"/><circle cx="22" cy="25" r="2"/></g></g>
-    <path d="M30 136 Q42 129 51 139 M82 139 Q92 130 103 137" fill="none" stroke="#8ba4a3" stroke-width="2"/>
-   </svg>
-   <span class="einstein-caption">دستیار انیشتین</span>
-   <span class="einstein-hover-hint">از دست این بهراد دستم خسته شد!</span>
-   <span id="einsteinSpeech" class="einstein-speech">از دست این بهراد دستم خسته شد!</span>
-   <span class="einstein-key" aria-hidden="true">√</span>
-  </button>
- </div>
- <button id="calculatorShortcut" class="calculator-shortcut" type="button"><span>∑</span> ماشین‌حساب علمی</button>
- <section id="calculatorPanel" class="calculator-panel" aria-label="ماشین حساب علمی" hidden>
-  <div class="calculator-head"><div><strong>ماشین‌حساب علمی</strong><small>Scientific Calculator</small></div><button id="calculatorClose" type="button" aria-label="بستن ماشین حساب">×</button></div>
-  <input id="calcExpression" class="calc-expression" type="text" inputmode="decimal" dir="ltr" autocomplete="off" spellcheck="false" placeholder="مثلاً 13600 × 10 × 0.76">
-  <div id="calcResult" class="calc-result" aria-live="polite">آمادهٔ محاسبه</div>
-  <div class="calc-mode-row"><span>حالت زاویه:</span><button id="angleMode" type="button">DEG</button><span class="calc-note">sin · cos · tan</span></div>
-  <div class="calc-keys">
-   <button data-k="sin">sin</button><button data-k="cos">cos</button><button data-k="tan">tan</button><button data-k="sqrt">√</button><button data-k="square">x²</button>
-   <button data-k="ln">ln</button><button data-k="log">log</button><button data-k="pi">π</button><button data-k="e">e</button><button data-k="factorial">x!</button>
-   <button data-k="(">(</button><button data-k=")">)</button><button data-k="^">xʸ</button><button data-k="DEL">⌫</button><button data-k="C" class="calc-clear">C</button>
-   <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><button data-k="/">÷</button><button data-k="abs">|x|</button>
-   <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button data-k="*">×</button><button data-k="Ans">Ans</button>
-   <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button data-k="-">−</button><button data-k="=" class="calc-equals">=</button>
-   <button data-k="0" class="calc-zero">0</button><button data-k=".">.</button><button data-k="+">+</button>
-  </div>
- </section>
-</div>
-</aside></div>
+</div></section><aside class="assistant-sidebar cosmos-panel"><div class="ph"><h2>TON 618 · پنجره‌ای به کیهان</h2><span class="tag">DEEP SPACE</span></div>
+<img class="ton-image" src="https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a014300/a014335/SMBH_Scale_Still_1_searchweb.png" alt="تصویرسازی ناسا از سیاه‌چاله‌های کلان‌جرم" loading="lazy">
+<div class="cosmos-copy"><b>TON 618</b><p>یکی از سیاه‌چاله‌های بسیار پرجرم و دوردست؛ ناسا جرمی بیش از ۶۰ میلیارد برابر جرم خورشید برای آن گزارش می‌کند.</p><small>این تصویرسازی علمی است، نه فیلم زنده از خود سیاه‌چاله.</small>
+<button id="tonVideoBtn" class="gold-action">پخش انیمیشن رسمی ناسا</button><div id="tonVideoSlot"></div>
+<a href="https://science.nasa.gov/svs/nasa-animation-sizes-up-the-universes-biggest-black-holes/" target="_blank" rel="noopener">جزئیات علمی و انیمیشن ناسا ↗</a>
+<div class="space-live"><b>NASA LIVE · نمای زمین از ISS</b><p>این پخش زنده مربوط به دوربین ایستگاه فضایی است، نه تون ۶۱۸؛ فقط با کلیک باز می‌شود.</p><a href="https://www.nasa.gov/live/?channel=iss" target="_blank" rel="noopener">باز کردن پخش زندهٔ ISS ↗</a></div></div>
+<div class="cosmos-formula">rₛ = 2GM / c²<br>Gravity bends spacetime.</div></aside></div>
 <div class="help"><b>روش استفاده از تخته:</b> قلم را انتخاب کنید و با ماوس یا قلم نوری بنویسید. برای رسم، ابزار خط، مستطیل، مربع، مثلث، مکعب یا خط‌کش را انتخاب کنید. برای درج نوشته، متن را در کادر وارد کنید و سپس روی تخته کلیک کنید. استاد می‌تواند تمام محاسبات و راه‌حل‌ها را خودش روی تخته بنویسد؛ حل‌گر خودکار سؤال در این نسخه قرار داده نشده است.</div>
 <div class="footer">طراحی آموزشی بر پایهٔ موضوعات و شکل‌های جزوهٔ ارسالی فصل دوم · نمایش مجازی است و جایگزین آزمایش عملی ایمن و تحت نظارت نیست.</div>
 </div></div>
@@ -174,7 +192,7 @@ barometer:{title:"بارومتر جیوه‌ای توریچلی",desc:"در با
 manometer:{title:"فشارسنج و مانومتر U شکل",desc:"در مانومتر، دو نقطه در یک مایع پیوسته و ساکن که در یک تراز افقی باشند فشار برابر دارند. اختلاف ارتفاع ستون‌ها برای یافتن اختلاف فشار دو سمت به کار می‌رود.",fields:[["fluid","مایع مانومتر","select","mercury"],["delta","اختلاف ارتفاع ستون‌ها","range",24,2,70,1,"cm"],["side","فشار کدام سمت بیشتر است؟","select","left"],["g","شتاب گرانش","select","10"]]},
 pascal:{title:"اصل پاسکال و بالابر هیدرولیکی",desc:"طبق اصل پاسکال، تغییر فشار واردشده به شارهٔ محصور به همهٔ نقاط شاره و دیواره‌ها منتقل می‌شود. در بالابر ایده‌آل، فشار دو پیستون برابر است؛ نیروی بیشتر با سطح بزرگ‌تر به دست می‌آید.",fields:[["a1","مساحت پیستون کوچک","range",4,1,30,1,"cm²"],["a2","مساحت پیستون بزرگ","range",40,5,150,5,"cm²"],["f1","نیروی وارد بر پیستون کوچک","range",25,1,200,1,"N"],["x1","جابجایی پیستون کوچک","range",20,1,60,1,"cm"]]},
 buoyancy:{title:"نیروی شناوری و اصل ارشمیدس",desc:"نیروی شناوری برابر وزن شارهٔ جابه‌جا شده است و جهت آن رو به بالاست. با مقایسهٔ نیروی شناوری و وزن جسم، حالت شناوری، تعادل یا فرورفتن بررسی می‌شود.",fields:[["rhoFluid","چگالی شاره","range",1000,500,14000,100,"kg/m³"],["rhoObj","چگالی جسم","range",700,100,15000,100,"kg/m³"],["volume","حجم جسم","range",5,1,20,1,"L"],["fraction","درصد حجم فرورفته","range",60,0,100,5,"%"],["g","شتاب گرانش","select","10"]]},
-capillary:{title:"کشش سطحی و مویینگی",desc:"کشش سطحی باعث می‌شود سطح مایع مانند پوسته‌ای کشیده رفتار کند. در لولهٔ مویین، برهم‌کنش چسبندگی مایع به شیشه و هم‌چسبی مولکول‌های مایع می‌تواند بالا‌روی یا پایین‌روی سطح را ایجاد کند.",fields:[["fluid","مایع","select","water"],["radius","شعاع لولهٔ مویین","range",1,1,6,1,"mm"]]}
+capillary:{title:"کشش سطحی و مویینگی",desc:"ارتفاع مویین از رابطهٔ ژورین به دست می‌آید. برای شیشهٔ تمیز، آب با زاویهٔ تماس نزدیک صفر بالا می‌رود؛ جیوه با زاویهٔ تماس حدود ۱۴۰ درجه پایین می‌رود. مقادیر γ و ρ تقریبی‌اند و این شبیه‌سازی، اجرای آزمایش با جیوه را توصیه نمی‌کند.",fields:[["fluid","مایع","select","water"],["radius","شعاع لولهٔ مویین","range",1,1,6,1,"mm"]]}
 };
 var defaults={
 hydro:{fluid:"water",shape:"box",hA:35,hB:90,g:"10"},solid:{mass:12,area:40,g:"10"},shapes:{fluid:"water",depth:80,g:"10"},
@@ -183,7 +201,7 @@ manometer:{fluid:"mercury",delta:24,side:"left",g:"10"},pascal:{a1:4,a2:40,f1:25
 buoyancy:{rhoFluid:1000,rhoObj:700,volume:5,fraction:60,g:"10"},capillary:{fluid:"water",radius:1}
 };
 var state=JSON.parse(JSON.stringify(defaults)),current="hydro";
-function selectOptions(key){if(key==="fluid")return optionMap.fluid;if(key==="shape")return optionMap.shape;if(key==="g")return optionMap.g;if(key==="kind")return optionMap.kind;if(key==="side")return optionMap.side;return [];}
+function selectOptions(key){if(current==="capillary"&&key==="fluid")return [["water","آب در شیشه"],["mercury","جیوه · مدل مجازی"]];if(key==="fluid")return optionMap.fluid;if(key==="shape")return optionMap.shape;if(key==="g")return optionMap.g;if(key==="kind")return optionMap.kind;if(key==="side")return optionMap.side;return [];}
 function buildField(f){var k=f[0],label=f[1],type=f[2],v=state[current][k];if(type==="select"){return '<div class="field"><label>'+label+'</label><select data-key="'+k+'">'+selectOptions(k).map(function(o){return '<option value="'+o[0]+'" '+(String(v)===o[0]?"selected":"")+'>'+o[1]+'</option>';}).join("")+'</select></div>';}return '<div class="field"><label>'+label+'</label><input type="range" data-key="'+k+'" min="'+f[4]+'" max="'+f[5]+'" step="'+f[6]+'" value="'+v+'"><span class="rangeval" data-val="'+k+'">'+v+' '+(f[7]||"")+'</span></div>';}
 function fmt(v,d){return Number(v).toLocaleString("fa-IR",{maximumFractionDigits:d||0});}
 function box(a,b){return '<div class="readout"><span>'+a+'</span><strong>'+b+'</strong></div>';}
@@ -192,9 +210,9 @@ function controls(){ $("controls").innerHTML=modules[current].fields.map(buildFi
 function diagram(){
 var s=state[current],r="",read="";
 if(current==="hydro"){
-var rho=rhoMap[s.fluid],g=+s.g,pA=rho*g*s.hA/100,pB=rho*g*s.hB/100,outline=s.shape==="cylinder"?"M205 66 Q310 38 415 66 L415 252 Q310 280 205 252 Z":s.shape==="triangle"?"M205 66 L415 66 L355 252 L265 252 Z":s.shape==="irregular"?"M205 66 L415 66 L400 120 L425 166 L390 252 L220 252 L195 180 L215 130 Z":"M205 66 H415 V252 H205 Z",top=72+(160-Math.min(150,Math.max(10,s.hB))*1.05),yA=72+Math.min(150,s.hA)*1.05,yB=72+Math.min(150,s.hB)*1.05;
+var rho=rhoMap[s.fluid],g=+s.g,pgA=rho*g*s.hA/100,pgB=rho*g*s.hB/100,pAbsA=101325+pgA,pAbsB=101325+pgB,deltaP=pgB-pgA,outline=s.shape==="cylinder"?"M205 66 Q310 38 415 66 L415 252 Q310 280 205 252 Z":s.shape==="triangle"?"M205 66 L415 66 L355 252 L265 252 Z":s.shape==="irregular"?"M205 66 L415 66 L400 120 L425 166 L390 252 L220 252 L195 180 L215 130 Z":"M205 66 H415 V252 H205 Z",top=72,yA=72+Math.min(160,s.hA)*1.05,yB=72+Math.min(160,s.hB)*1.05;
 r=svg('<defs><clipPath id="vc"><path d="'+outline+'"/></clipPath></defs><path d="'+outline+'" fill="#f3fbff" stroke="#52758b" stroke-width="4"/><rect x="185" y="'+top+'" width="250" height="'+(260-top)+'" fill="#73c5df" opacity=".58" clip-path="url(#vc)"/><path d="M190 '+top+' Q310 '+(top-5)+' 430 '+top+'" stroke="#2689ad" stroke-width="3" fill="none"/><circle cx="310" cy="'+yA+'" r="7" fill="#d64d46" stroke="white" stroke-width="2"/><circle cx="310" cy="'+yB+'" r="7" fill="#e1a52a" stroke="white" stroke-width="2"/><path d="M442 72 V'+yB+' M435 72 H449 M435 '+yB+' H449" stroke="#1769aa" stroke-width="2"/><text x="458" y="'+((72+yB)/2)+'" font-size="15" fill="#1769aa">hB</text><text x="330" y="'+(yA-12)+'" font-size="15" fill="#a3322b">A</text><text x="330" y="'+(yB-12)+'" font-size="15" fill="#a66c08">B</text><text x="310" y="35" text-anchor="middle" font-size="16" fill="#294a60">مایع: '+fluidNames[s.fluid]+'</text>');
-read=box("فشار پیمانه‌ای در A",fmt(pA,1)+" Pa")+box("فشار پیمانه‌ای در B",fmt(pB,1)+" Pa")+box("اختلاف فشار B و A",fmt(Math.abs(pB-pA),1)+" Pa");
+read=box("فشار پیمانه‌ای A",fmt(pgA,1)+" Pa")+box("فشار مطلق A",fmt(pAbsA,1)+" Pa")+box("فشار پیمانه‌ای B",fmt(pgB,1)+" Pa")+box("فشار مطلق B",fmt(pAbsB,1)+" Pa")+box("P_B − P_A",(deltaP>0?"+":"")+fmt(deltaP,1)+" Pa");
 }
 if(current==="solid"){
 var force=s.mass*+s.g,area=s.area/10000,p=force/area;
@@ -217,9 +235,9 @@ r=svg('<rect x="205" y="215" width="220" height="58" rx="8" fill="#d6e5ec" strok
 read=box("فشار متناظر ستون",fmt(p3,0)+" Pa")+box("ارتفاع تقریبی ستون در بلندی انتخابی",fmt(expected,1)+" cmHg")+box("ارتفاع از سطح دریا",fmt(alt,0)+" m");
 }
 if(current==="manometer"){
-var rho3=rhoMap[s.fluid],dh=+s.delta,g3=+s.g,dp=rho3*g3*dh/100,left=s.side==="left",yl=left?145:190,yr=left?190:145;
+var rho3=rhoMap[s.fluid],dh=+s.delta,g3=+s.g,dp=rho3*g3*dh/100,left=s.side==="left",yl=left?190:145,yr=left?145:190,dpSigned=left?dp:-dp;
 r=svg('<path d="M190 60 V235 Q190 270 230 270 H390 Q430 270 430 235 V60" fill="none" stroke="#5c798c" stroke-width="7"/><path d="M194 '+yl+' V235 Q194 265 230 265 H390 Q426 265 426 235 V'+yr+'" fill="none" stroke="#5aaecb" stroke-width="2"/><path d="M194 '+yl+' V235 Q194 265 230 265 H390 Q426 265 426 235 V'+yr+' L426 265 H194 Z" fill="#83cada" opacity=".6"/><path d="M455 '+Math.min(yl,yr)+' V'+Math.max(yl,yr)+' M447 '+Math.min(yl,yr)+' H463 M447 '+Math.max(yl,yr)+' H463" stroke="#bb802e" stroke-width="2"/><text x="474" y="'+((yl+yr)/2)+'" font-size="14" fill="#93651c">Δh='+dh+'cm</text><text x="190" y="38" text-anchor="middle" font-size="13" fill="#355970">P چپ</text><text x="430" y="38" text-anchor="middle" font-size="13" fill="#355970">P راست</text><text x="310" y="298" text-anchor="middle" font-size="13" fill="#536f84">مایع مانومتر: '+fluidNames[s.fluid]+'</text>');
-read=box("اندازهٔ اختلاف فشار",fmt(dp,1)+" Pa")+box("چگالی مایع مانومتر",fmt(rho3,0)+" kg/m³")+box("سمت پرفشار",left?"چپ":"راست");
+read=box("P چپ − P راست",(dpSigned>0?"+":"")+fmt(dpSigned,1)+" Pa")+box("چگالی مایع مانومتر",fmt(rho3,0)+" kg/m³")+box("سمت پرفشار",left?"چپ":"راست");
 }
 if(current==="pascal"){
 var a1=+s.a1,a2=+s.a2,f1=+s.f1,x1=+s.x1,f2=f1*a2/a1,x2=x1*a1/a2;
@@ -232,10 +250,12 @@ r=svg('<path d="M140 55 V250 H480 V55" fill="none" stroke="#56758a" stroke-width
 read=box("نیروی شناوری Fᵦ",fmt(fb,2)+" N")+box("وزن جسم W",fmt(w,2)+" N")+box("Fᵦ − W",fmt(net,2)+" N");
 }
 if(current==="capillary"){
-var water=s.fluid==="water",rad=+s.radius,heights=water?[180/rad,90/rad,45/rad]:[45/rad,22/rad,11/rad],xs=[190,310,430],ws=[8,14,24],parts="";
-for(var i=0;i<3;i++){var lev=Math.max(55,210-Math.min(125,heights[i]));parts+='<rect x="'+(xs[i]-ws[i]/2)+'" y="70" width="'+ws[i]+'" height="180" fill="#edf6fa" stroke="#60849a" stroke-width="3"/><rect x="'+(xs[i]-ws[i]/2+2)+'" y="'+lev+'" width="'+(ws[i]-4)+'" height="'+(250-lev)+'" fill="#73bfd5" opacity=".55"/><text x="'+xs[i]+'" y="275" text-anchor="middle" font-size="12" fill="#526f84">'+["باریک","متوسط","پهن"][i]+'</text>';}
-r=svg('<rect x="65" y="210" width="490" height="65" rx="6" fill="#8bcde0" opacity=".28" stroke="#64879a" stroke-width="3"/>'+parts+'<text x="310" y="35" text-anchor="middle" font-size="16" fill="#294a60">'+(water?"بالا‌روی مویین آب (نمایش مفهومی)":"رفتار سطح جیوه در لولهٔ باریک (نمایش مفهومی)")+'</text>');
-read=box("مایع انتخاب‌شده",fluidNames[s.fluid])+box("شعاع لوله",fmt(rad,0)+" mm")+box("اثر قطر کمتر","بالا‌روی بیشتر در آب");
+var water=s.fluid==="water",rad=+s.radius,gcap=9.81,rhoCap=water?1000:13546,gamma=water?0.0728:0.485,theta=water?0:140;
+var radii=[rad,rad*2,rad*3],hs=radii.map(function(mm){return 2*gamma*Math.cos(theta*Math.PI/180)/(rhoCap*gcap*(mm/1000))*1000;});
+var baseY=190,parts="";
+for(var i=0;i<3;i++){var x=190+i*120,wid=water?10:13,hi=hs[i],level=baseY-Math.max(-90,Math.min(90,hi*.42));parts+='<rect x="'+(x-wid/2)+'" y="55" width="'+wid+'" height="198" fill="#edf6fa" fill-opacity=".08" stroke="#90a5b5" stroke-width="3"/><rect x="'+(x-wid/2+2)+'" y="'+(water?level:baseY)+'" width="'+(wid-4)+'" height="'+Math.max(2,253-(water?level:baseY))+'" fill="#70c3df" opacity=".72"/>';if(!water)parts+='<rect x="'+(x-wid/2+2)+'" y="'+baseY+'" width="'+(wid-4)+'" height="'+Math.max(2,Math.min(90,-hi*.42))+'" fill="#a5aeb7" opacity=".82"/>';parts+='<text x="'+x+'" y="276" text-anchor="middle" font-size="12" fill="#e4d3b1">r='+fmt(radii[i],1)+' mm</text><text x="'+x+'" y="295" text-anchor="middle" font-size="11" fill="#f0cc7d">h='+fmt(hi,1)+' mm</text>';}
+r=svg('<rect x="75" y="190" width="470" height="65" rx="6" fill="#80c9df" opacity=".22" stroke="#68899d" stroke-width="3"/>'+parts+'<text x="310" y="30" text-anchor="middle" font-size="15" fill="#f0d69f">'+(water?"بالاروی موئین آب":"پایین‌روی موئین جیوه")+'</text><text x="310" y="47" text-anchor="middle" font-size="10" fill="#b4c7ce">رابطهٔ ژورین · زاویهٔ تماس و کشش سطحی</text>');
+read=box("ارتفاع نظری در شعاع r",fmt(hs[0],2)+" mm")+box("کشش سطحی γ",fmt(gamma,4)+" N/m")+box("زاویهٔ تماس θ",fmt(theta,0)+"°");
 }
 $("visual").innerHTML=r;$("readouts").innerHTML=read;
 }
@@ -349,5 +369,18 @@ document.querySelectorAll("[data-formula]").forEach(function(b){b.addEventListen
  $("calculatorClose").addEventListener("click",function(){$("calculatorShortcut").setAttribute("aria-expanded","false");});
 })();
 
+
+(function(){
+ const intro=document.getElementById("physicsIntro"),skip=document.getElementById("introSkip"),pct=document.getElementById("introPercent");let t=Date.now();
+ function close(){if(intro&&!intro.classList.contains("intro-out")){intro.classList.add("intro-out");setTimeout(()=>intro.remove(),900);}}
+ if(skip)skip.addEventListener("click",close);
+ const tm=setInterval(()=>{let n=Math.min(100,Math.floor((Date.now()-t)/100));if(pct)pct.textContent=String(n).padStart(2,"0")+"%";if(n>=100){clearInterval(tm);close();}},100);
+ if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)setTimeout(close,1800);
+ function clock(){let d=new Date(),f=n=>String(n).padStart(2,"0"),e=document.getElementById("atomicTime");if(e)e.textContent=f(d.getHours())+":"+f(d.getMinutes())+":"+f(d.getSeconds());}
+ clock();setInterval(clock,1000);
+ const b=document.getElementById("tonVideoBtn"),slot=document.getElementById("tonVideoSlot");
+ if(b&&slot)b.addEventListener("click",()=>{if(slot.querySelector("iframe"))return;let f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/8GnSFAZD8YY?rel=0";f.title="NASA animation of supermassive black holes";f.loading="lazy";f.allowFullscreen=true;f.allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture";slot.appendChild(f);b.textContent="انیمیشن ناسا بارگذاری شد";});
+ const old=diagram;diagram=function(){old();};
+})();
 var timer;window.addEventListener("resize",function(){clearTimeout(timer);timer=setTimeout(setup,120);});setup();
 </script></body></html>
