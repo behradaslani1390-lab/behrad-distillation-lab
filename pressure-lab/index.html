@@ -129,6 +129,28 @@ body{background:radial-gradient(ellipse at 50% -10%,#25313c,#080b10 65%)!importa
 @media(max-width:1250px){.main{grid-template-columns:1fr 1fr!important}.cosmos-panel{grid-column:1/-1}.cosmos-copy{display:grid;grid-template-columns:1fr 1fr}.cosmos-copy>*{min-width:0}}
 @media(max-width:780px){.main{grid-template-columns:1fr!important}.cosmos-panel{grid-column:auto}.cosmos-copy{display:block}.header-bottom{gap:9px}}
 @media(prefers-reduced-motion:reduce){.apple,.newton-person,.atomic-clock i{animation:none!important}}
+</style><style>
+/* local PDF annotation layer and preserved Einstein calculator */
+.pdf-toolbar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:10px 12px;background:#141d22;border-bottom:1px solid #79603a}
+.pdf-toolbar small{width:100%;font-size:10px;line-height:1.6;color:#c6b895}
+.pdf-toolbar button,.pdf-pick{background:#211c12;border:1px solid #a17b3d;color:#f2d89e;border-radius:8px;padding:7px 10px;font:11px Tahoma;cursor:pointer}
+.pdf-toolbar button:disabled{opacity:.35;cursor:not-allowed}.pdf-pick input{display:none}#pdfPageInfo{font-size:11px;color:#f2d89e}
+.canvas-wrap{position:relative!important;overflow:hidden!important}
+#pdfCanvas{position:absolute;z-index:0;top:0;left:50%;transform:translateX(-50%);max-width:100%;display:block;background:white}
+#board{position:relative;z-index:1;background:transparent!important}
+.pdf-drop-hint{position:absolute;z-index:3;right:10px;bottom:10px;padding:6px 9px;border-radius:7px;background:#080e11b8;color:#f5dc9c;font-size:10px;pointer-events:none}
+#pdfDrop.pdf-dragover{outline:3px dashed #e6c16d;outline-offset:-10px}
+.board .teacher-assistant-row{position:relative!important;inset:auto!important;width:auto!important;display:flex!important;flex-direction:row!important;align-items:flex-start!important;flex-wrap:wrap!important;gap:10px!important;padding:10px!important;margin:0 10px 10px!important;background:#111a19!important;border:1px solid #806232!important;border-radius:9px!important}
+.board .einstein-wrap{width:120px!important;flex:0 0 120px}.board .einstein-button{width:100%!important;min-height:110px!important}.board .einstein-avatar{width:70px!important;height:78px!important}
+.board .calculator-shortcut{width:auto!important;flex:1 1 160px!important;align-self:flex-start!important}.board .calculator-panel{flex:1 1 260px!important;width:auto!important;position:static!important}
+.video-shelf{padding:10px 13px 13px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.video-card{border:1px solid #735a33;border-radius:9px;padding:9px;background:#151b20;min-width:0}
+.video-card strong{display:block;color:#f0d18a;font-size:11px;margin-bottom:5px}
+.video-card small{display:block;color:#cfc3a7;font-size:10px;line-height:1.7;margin-bottom:7px}
+.video-card button{background:#9e752f;color:#fff3d4;border:1px solid #d2ae67;padding:7px 9px;font-size:10px}
+.video-card a{color:#e3c47c;font-size:10px}
+.video-card iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:7px;margin-top:8px}
+@media(max-width:780px){.video-shelf{grid-template-columns:1fr}.board .teacher-assistant-row{display:flex!important;flex-direction:column!important}.board .einstein-wrap{width:100%!important;max-width:150px}}
 </style></head>
 <body>
 <div id="physicsIntro">
@@ -154,11 +176,54 @@ body{background:radial-gradient(ellipse at 50% -10%,#25313c,#080b10 65%)!importa
 <div class="main">
 <section class="panel"><div class="ph"><h2 id="moduleTitle">آزمایش فشار هیدروستاتیکی</h2><span class="tag">آزمایش تعاملی</span></div><div class="controls" id="controls"></div><div class="visual" id="visual"></div><div class="readouts" id="readouts"></div><p class="explain" id="explain"></p><div class="curie-card"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Marie_Curie%2C_portrait%2C_1900.jpg/500px-Marie_Curie%2C_portrait%2C_1900.jpg" alt="ماری کوری، حدود ۱۹۰۰" loading="lazy"><div><b>MARIE CURIE · SCIENCE & DISCOVERY</b><small>بخش آزمایش‌ها · مشاهده، اندازه‌گیری، نتیجه‌گیری</small><a href="https://commons.wikimedia.org/wiki/File:Marie_Curie,_portrait,_1900.jpg" target="_blank" rel="noopener">منبع تصویر</a></div></div><div id="videoShelf" class="video-shelf"></div></section>
 <section class="panel board"><div class="ph"><h2>BOARD · تختهٔ محاسبات</h2><span class="tag">قلم · شکل · فرمول</span></div><div class="board-hero"><img src="https://huntington.org/sites/default/files/uploads/2016/03/einsteinwaves-1.jpg" alt="اینشتین در حال نوشتن روی تخته، حدود ۱۹۳۱" loading="lazy"><div><b>THINK LIKE A PHYSICIST</b><small>«مهم این است که دست از پرسیدن برنداریم.»</small><a href="https://huntington.org/verso/einsteins-still-making-waves" target="_blank" rel="noopener">منبع عکس تاریخی اینشتین</a></div></div>
+<div class="teacher-assistant-row">
+ <div class="einstein-wrap">
+  <button id="einsteinButton" class="einstein-button" type="button" aria-label="باز کردن ماشین‌حساب علمی با دستیار انیشتین">
+   <svg class="einstein-avatar" viewBox="0 0 132 150" role="img" aria-label="شخصیت کارتونی دانشمند با روپوش سفید و ماشین‌حساب">
+    <path d="M22 143 Q24 111 42 103 L90 103 Q109 113 112 143Z" fill="#f3f7f5" stroke="#90a5a1" stroke-width="2"/>
+    <path d="M53 106 L66 126 L80 106" fill="none" stroke="#63828a" stroke-width="3"/>
+    <path d="M59 113 L67 124 L75 113 L72 141 L62 141Z" fill="#5b7895"/>
+    <path d="M42 105 L22 136 L42 142 L54 119 M90 105 L110 136 L91 142 L79 119" fill="#fff" stroke="#9bb0b0" stroke-width="2"/>
+    <path d="M48 53 Q43 34 56 24 Q68 16 84 26 Q98 37 91 61 L88 88 Q80 104 66 103 Q49 98 45 80Z" fill="#f1c99f" stroke="#956c52" stroke-width="2"/>
+    <path d="M47 48 Q37 42 40 28 L31 22 L44 18 L39 8 L55 16 L59 5 L68 15 L80 5 L83 17 L99 10 L94 24 L106 30 L94 39 L91 51 L84 37 L72 34 L62 40 L55 54Z" fill="#f1f0e9" stroke="#aab5b4" stroke-width="2"/>
+    <path d="M52 62 Q58 58 63 62 M72 62 Q78 58 84 62" fill="none" stroke="#664c42" stroke-width="2.4" stroke-linecap="round"/>
+    <g class="einstein-eyes"><circle cx="58" cy="68" r="2.7" fill="#263c45"/><circle cx="79" cy="68" r="2.7" fill="#263c45"/></g>
+    <path d="M67 68 L64 78 L69 80" fill="none" stroke="#a87960" stroke-width="2" stroke-linecap="round"/>
+    <path d="M48 84 Q58 76 67 83 Q77 76 88 84 Q85 96 68 94 Q52 96 48 84Z" fill="#eee9dc" stroke="#9c9b8f" stroke-width="1.5"/>
+    <path d="M57 87 Q67 82 78 87" fill="none" stroke="#81786b" stroke-width="2"/>
+    <path d="M89 116 Q100 108 105 119 L110 128 L101 133 L91 126" fill="#f1c99f" stroke="#956c52" stroke-width="2"/>
+    <g transform="translate(88 102) rotate(-8 15 13)"><rect x="1" y="1" width="27" height="31" rx="4" fill="#29475b" stroke="#d7e6e8" stroke-width="1.5"/><rect x="5" y="5" width="19" height="7" rx="1.5" fill="#b9e8d5"/><g fill="#eaf2ef"><circle cx="8" cy="18" r="2"/><circle cx="15" cy="18" r="2"/><circle cx="22" cy="18" r="2"/><circle cx="8" cy="25" r="2"/><circle cx="15" cy="25" r="2"/><circle cx="22" cy="25" r="2"/></g></g>
+    <path d="M30 136 Q42 129 51 139 M82 139 Q92 130 103 137" fill="none" stroke="#8ba4a3" stroke-width="2"/>
+   </svg>
+   <span class="einstein-caption">دستیار انیشتین</span>
+   <span class="einstein-hover-hint">از دست این بهراد دستم خسته شد!</span>
+   <span id="einsteinSpeech" class="einstein-speech">از دست این بهراد دستم خسته شد!</span>
+   <span class="einstein-key" aria-hidden="true">√</span>
+  </button>
+ </div>
+ <button id="calculatorShortcut" class="calculator-shortcut" type="button"><span>∑</span> ماشین‌حساب علمی</button>
+ <section id="calculatorPanel" class="calculator-panel" aria-label="ماشین حساب علمی" hidden>
+  <div class="calculator-head"><div><strong>ماشین‌حساب علمی</strong><small>Scientific Calculator</small></div><button id="calculatorClose" type="button" aria-label="بستن ماشین حساب">×</button></div>
+  <input id="calcExpression" class="calc-expression" type="text" inputmode="decimal" dir="ltr" autocomplete="off" spellcheck="false" placeholder="مثلاً 13600 × 10 × 0.76">
+  <div id="calcResult" class="calc-result" aria-live="polite">آمادهٔ محاسبه</div>
+  <div class="calc-mode-row"><span>حالت زاویه:</span><button id="angleMode" type="button">DEG</button><span class="calc-note">sin · cos · tan</span></div>
+  <div class="calc-keys">
+   <button data-k="sin">sin</button><button data-k="cos">cos</button><button data-k="tan">tan</button><button data-k="sqrt">√</button><button data-k="square">x²</button>
+   <button data-k="ln">ln</button><button data-k="log">log</button><button data-k="pi">π</button><button data-k="e">e</button><button data-k="factorial">x!</button>
+   <button data-k="(">(</button><button data-k=")">)</button><button data-k="^">xʸ</button><button data-k="DEL">⌫</button><button data-k="C" class="calc-clear">C</button>
+   <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><button data-k="/">÷</button><button data-k="abs">|x|</button>
+   <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button data-k="*">×</button><button data-k="Ans">Ans</button>
+   <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button data-k="-">−</button><button data-k="=" class="calc-equals">=</button>
+   <button data-k="0" class="calc-zero">0</button><button data-k=".">.</button><button data-k="+">+</button>
+  </div>
+ </section>
+</div>
 <div class="tools" id="tools">
 <button class="tool active" data-tool="pen"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.25V21h3.75L19.81 7.94l-3.75-3.75L3 17.25Z"/><path d="m14.06 6.19 3.75 3.75"/></svg> قلم</button><button class="tool" data-tool="eraser">پاک‌کن</button><button class="tool" data-tool="line">خط</button><button class="tool" data-tool="arrow">پیکان</button><button class="tool" data-tool="rect">مستطیل</button><button class="tool" data-tool="square">مربع</button><button class="tool" data-tool="triangle">مثلث</button><button class="tool" data-tool="cube">مکعب</button><button class="tool" data-tool="ruler">خط‌کش</button><button class="tool" data-tool="text">نوشتن متن</button>
 </div>
 <div class="options"><label>رنگ قلم</label><input id="ink" type="color" value="#f5f2d8"><label>ضخامت</label><input id="width" type="range" min="1" max="12" value="3"><span id="toolInfo" style="font-size:10px;color:#72869a">قلم آزاد: با ماوس یا قلم لمسی بنویسید.</span></div>
-<div class="canvas-wrap"><canvas id="board"></canvas></div>
+<div class="pdf-toolbar"><label class="pdf-pick">افزودن PDF به تخته <input id="pdfFile" type="file" accept="application/pdf,.pdf"></label><button id="pdfPrev" type="button" disabled>صفحه قبل</button><span id="pdfPageInfo">بدون PDF</span><button id="pdfNext" type="button" disabled>صفحه بعد</button><button id="pdfClose" type="button" disabled>بستن PDF</button><small>PDF فقط در مرورگر خودت باز می‌شود و به سرور ارسال نمی‌شود. سقف حجم: ۲۰ مگابایت.</small></div>
+<div class="canvas-wrap" id="pdfDrop"><canvas id="pdfCanvas" aria-hidden="true"></canvas><canvas id="board"></canvas><div class="pdf-drop-hint">فایل PDF را اینجا رها کن</div></div>
 <div class="board-bottom"><input id="boardText" type="text" placeholder="متن فارسی یا فرمول را بنویسید، سپس ابزار متن را روی تخته انتخاب کنید"><button id="undo">واگرد</button><button id="clear">پاک‌کردن تخته</button><button id="save">ذخیره تصویر تخته</button></div>
 <div class="formula-strip">
 <button class="formula" data-formula="P = F / A">P = F/A</button><button class="formula" data-formula="P = ρ g h">P = ρgh</button><button class="formula" data-formula="Ptotal = P0 + ρgh">Ptotal = P₀ + ρgh</button><button class="formula" data-formula="ΔP = ρ g Δh">ΔP = ρgΔh</button><button class="formula" data-formula="F1/A1 = F2/A2">F₁/A₁ = F₂/A₂</button><button class="formula" data-formula="FB = ρfluid g Vdisplaced">Fᵦ = ρgV</button>
@@ -381,6 +446,72 @@ document.querySelectorAll("[data-formula]").forEach(function(b){b.addEventListen
  const b=document.getElementById("tonVideoBtn"),slot=document.getElementById("tonVideoSlot");
  if(b&&slot)b.addEventListener("click",()=>{if(slot.querySelector("iframe"))return;let f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/8GnSFAZD8YY?rel=0";f.title="NASA animation of supermassive black holes";f.loading="lazy";f.allowFullscreen=true;f.allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture";slot.appendChild(f);b.textContent="انیمیشن ناسا بارگذاری شد";});
  const old=diagram;diagram=function(){old();};
+})();
+
+(function(){
+ const fileInput=document.getElementById("pdfFile"),pdfCanvas=document.getElementById("pdfCanvas"),drop=document.getElementById("pdfDrop");
+ const prev=document.getElementById("pdfPrev"),next=document.getElementById("pdfNext"),close=document.getElementById("pdfClose"),info=document.getElementById("pdfPageInfo");
+ let pdfDoc=null,pageNum=1,loading=null,marks={},fileName="";
+ const maxBytes=20*1024*1024;
+ function library(){
+  if(window.pdfjsLib)return Promise.resolve(window.pdfjsLib);
+  if(loading)return loading;
+  loading=new Promise((resolve,reject)=>{
+   const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
+   s.onload=()=>{if(!window.pdfjsLib){reject(new Error("PDF.js در دسترس نیست"));return;}window.pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";resolve(window.pdfjsLib);};
+   s.onerror=()=>reject(new Error("کتابخانهٔ نمایش PDF بارگذاری نشد؛ اتصال اینترنت را بررسی کن."));document.head.appendChild(s);
+  });return loading;
+ }
+ async function renderPage(){
+  if(!pdfDoc)return;
+  const page=await pdfDoc.getPage(pageNum),wrap=document.querySelector(".canvas-wrap"),base=page.getViewport({scale:1}),scale=Math.min((wrap.clientWidth-22)/base.width,1.5),vp=page.getViewport({scale}),dpr=Math.min(window.devicePixelRatio||1,2);
+  pdfCanvas.width=Math.ceil(vp.width*dpr);pdfCanvas.height=Math.ceil(vp.height*dpr);pdfCanvas.style.width=vp.width+"px";pdfCanvas.style.height=vp.height+"px";
+  canvas.style.width=vp.width+"px";canvas.style.height=vp.height+"px";canvas.style.minHeight="0";canvas.style.background="transparent";
+  wrap.style.height=Math.max(680,vp.height)+"px";wrap.style.minHeight="0";
+  await page.render({canvasContext:pdfCanvas.getContext("2d"),viewport:vp,transform:[dpr,0,0,dpr,0,0]}).promise;
+  objects=marks[pageNum]||[];setup();info.textContent="صفحهٔ "+pageNum+" از "+pdfDoc.numPages+" · "+fileName;
+  prev.disabled=pageNum<=1;next.disabled=pageNum>=pdfDoc.numPages;close.disabled=false;
+ }
+ async function openFile(file){
+  if(!file)return;
+  if(file.type!=="application/pdf"&&!file.name.toLowerCase().endsWith(".pdf")){alert("فقط فایل PDF قابل باز کردن است.");return;}
+  if(file.size>maxBytes){alert("حجم فایل باید کمتر از ۲۰ مگابایت باشد.");return;}
+  try{info.textContent="در حال خواندن فایل محلی…";const lib=await library(),data=await file.arrayBuffer();pdfDoc=await lib.getDocument({data:new Uint8Array(data)}).promise;pageNum=1;marks={};fileName=file.name;await renderPage();document.querySelector(".pdf-drop-hint").textContent="PDF محلی باز است؛ روی آن بنویس";}
+  catch(e){console.error(e);info.textContent="خطا در باز کردن PDF";alert("باز کردن PDF ناموفق بود: "+e.message);}
+ }
+ if(fileInput)fileInput.addEventListener("change",e=>openFile(e.target.files&&e.target.files[0]));
+ if(prev)prev.addEventListener("click",async()=>{if(!pdfDoc||pageNum<=1)return;marks[pageNum]=objects.slice();pageNum--;await renderPage();});
+ if(next)next.addEventListener("click",async()=>{if(!pdfDoc||pageNum>=pdfDoc.numPages)return;marks[pageNum]=objects.slice();pageNum++;await renderPage();});
+ if(close)close.addEventListener("click",()=>{pdfDoc=null;marks={};fileName="";pdfCanvas.width=1;pdfCanvas.height=1;pdfCanvas.style.width="0";pdfCanvas.style.height="0";canvas.style.width="100%";canvas.style.height="100%";canvas.style.minHeight="680px";const wrap=document.querySelector(".canvas-wrap");wrap.style.height="";wrap.style.minHeight="680px";info.textContent="بدون PDF";prev.disabled=true;next.disabled=true;close.disabled=true;objects=[];setup();document.querySelector(".pdf-drop-hint").textContent="فایل PDF را اینجا رها کن";});
+ if(drop){
+  ["dragenter","dragover"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add("pdf-dragover");}));
+  ["dragleave","drop"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove("pdf-dragover");}));
+  drop.addEventListener("drop",e=>openFile(e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0]));
+ }
+ window.addEventListener("resize",()=>{if(pdfDoc){clearTimeout(window.__pdfResize);window.__pdfResize=setTimeout(renderPage,250);}});
+ const videoIds={
+ hydro:["-Xb_J2OGxGI","فشار مایع با افزایش عمق","خروج آب از سوراخ‌های مختلف ظرف؛ نمایش واقعی فشار هیدروستاتیکی."],
+ manometer:["PnJCMsXBhJ0","مانومتر U شکل","نمایش آزمایشگاهی اختلاف فشار با لولهٔ U شکل."],
+ barometer:["PnJCMsXBhJ0","بارومتر توریچلی","بخش بارومتر و لوله‌های فشارسنج در ویدئوی آزمایشگاهی."],
+ capillary:["KZkQrtZ4Xvc","بالاروی مویین آب","نمایش واقعی بالا رفتن آب در لولهٔ شیشه‌ای باریک."],
+ buoyancy:["wChr0hCga5g","اصل ارشمیدس · ویدئوی مفهومی","ویدئوی توضیحی است، نه فیلم اجرای آزمایش." ]};
+ const searches={
+ solid:"solid pressure force divided by area physics demonstration block",
+ shapes:"pressure in liquids same depth different shaped vessels physics experiment",
+ communicating:"communicating vessels water levels demonstration",
+ pascal:"Pascal law hydraulic press classroom demonstration"
+ };
+ function videoShelf(){
+  const host=document.getElementById("videoShelf");if(!host)return;
+  const item=videoIds[current],query=searches[current];
+  let out="";
+  if(item)out+='<div class="video-card"><strong>'+item[1]+'</strong><small>'+item[2]+'</small><button type="button" data-vid="'+item[0]+'">بارگذاری ویدئو با کلیک</button><div class="lazy-video"></div></div>';
+  if(query)out+='<div class="video-card"><strong>فیلم تکمیلی این آزمایش</strong><small>ویدئوی مشخصی را به‌عنوان اجرای قطعی انتخاب نکرده‌ام؛ این پیوند جست‌وجوی هدفمند و فهرست نمایش‌های آزمایشگاهی دانشگاهی است.</small><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query='+encodeURIComponent(query)+'">جست‌وجوی فیلم آزمایش ↗</a><br><a target="_blank" rel="noopener" href="https://lecturedemos.ph.utexas.edu/demos">فهرست نمایش‌های دانشگاه تگزاس ↗</a></div>';
+  if(!out)out='<div class="video-card"><strong>فیلم مرتبط</strong><small>این بخش ویدئوی مستقیم تأییدشده ندارد؛ برای پرهیز از لینک ساختگی، فهرست نمایش‌های دانشگاهی را ببین.</small><a target="_blank" rel="noopener" href="https://lecturedemos.ph.utexas.edu/demos">نمایش‌های فیزیک دانشگاه تگزاس ↗</a></div>';
+  host.innerHTML=out;
+  host.querySelectorAll("[data-vid]").forEach(b=>b.addEventListener("click",()=>{const slot=b.parentElement.querySelector(".lazy-video");if(slot.querySelector("iframe"))return;const f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+b.dataset.vid+"?rel=0";f.title="فیلم آزمایش فیزیک";f.loading="lazy";f.allowFullscreen=true;f.allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture";slot.appendChild(f);b.disabled=true;b.textContent="ویدئو بارگذاری شد";}));
+ }
+ const originalDiagram=diagram;diagram=function(){originalDiagram();videoShelf();};videoShelf();
 })();
 var timer;window.addEventListener("resize",function(){clearTimeout(timer);timer=setTimeout(setup,120);});setup();
 </script></body></html>
